@@ -5,6 +5,9 @@ import { FeaturedWork } from './components/FeaturedWork';
 import { CaseStudyModal } from './components/CaseStudyModal';
 import { CrimeAnalyticsCaseStudy } from './components/CrimeAnalyticsCaseStudy';
 import { BOBEpayCaseStudy } from './components/BOBEpayCaseStudy';
+import { QFundCaseStudy } from './components/QFundCaseStudy';
+import { EngineeringIntelligenceCaseStudy } from './components/EngineeringIntelligenceCaseStudy';
+import { AxisAMCCaseStudy } from './components/AxisAMCCaseStudy';
 import { SolutionsPage } from './components/SolutionsPage';
 import { AboutSection } from './components/AboutSection';
 import { ShopSection } from './components/ShopSection';
@@ -23,8 +26,11 @@ import {
 export default function App() {
   const [activeTab, setActiveTab] = useState<'work' | 'systems' | 'about' | 'shop'>('work');
   const [selectedCaseStudy, setSelectedCaseStudy] = useState<CaseStudy | null>(null);
+  const [isAxisAMCOpen, setIsAxisAMCOpen] = useState<boolean>(false);
   const [isCrimeAnalyticsOpen, setIsCrimeAnalyticsOpen] = useState<boolean>(false);
   const [isBOBCaseStudyOpen, setIsBOBCaseStudyOpen] = useState<boolean>(false);
+  const [isQFundCaseStudyOpen, setIsQFundCaseStudyOpen] = useState<boolean>(false);
+  const [isEngineeringIntelligenceOpen, setIsEngineeringIntelligenceOpen] = useState<boolean>(false);
   const [isAIOpen, setIsAIOpen] = useState<boolean>(false);
   const [isContactOpen, setIsContactOpen] = useState<boolean>(false);
 
@@ -44,13 +50,28 @@ export default function App() {
     }
   }, [selectedCaseStudy, isAIOpen, isContactOpen]);
 
-  // Check URL hash for direct links (e.g. #crime-analytics or #bob-epay-ux-audit)
+  // Check URL hash for direct links (e.g. #axis-amc, #crime-analytics, #bob-epay-ux-audit, #q-fund, #engineering-intelligence)
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash;
-      if (hash === '#crime-analytics' || hash === '#crime-analytics-platform') {
-        setIsCrimeAnalyticsOpen(true);
+      if (
+        hash === '#axis-amc' ||
+        hash === '#axis-amc-wealth' ||
+        hash === '#axis'
+      ) {
+        setIsAxisAMCOpen(true);
+        setIsCrimeAnalyticsOpen(false);
         setIsBOBCaseStudyOpen(false);
+        setIsQFundCaseStudyOpen(false);
+        setIsEngineeringIntelligenceOpen(false);
+        setSelectedCaseStudy(null);
+        scrollToTop(true);
+      } else if (hash === '#crime-analytics' || hash === '#crime-analytics-platform') {
+        setIsCrimeAnalyticsOpen(true);
+        setIsAxisAMCOpen(false);
+        setIsBOBCaseStudyOpen(false);
+        setIsQFundCaseStudyOpen(false);
+        setIsEngineeringIntelligenceOpen(false);
         setSelectedCaseStudy(null);
         scrollToTop(true);
       } else if (
@@ -60,24 +81,61 @@ export default function App() {
         hash === '#bank-of-baroda'
       ) {
         setIsBOBCaseStudyOpen(true);
+        setIsAxisAMCOpen(false);
         setIsCrimeAnalyticsOpen(false);
+        setIsQFundCaseStudyOpen(false);
+        setIsEngineeringIntelligenceOpen(false);
+        setSelectedCaseStudy(null);
+        scrollToTop(true);
+      } else if (
+        hash === '#q-fund' ||
+        hash === '#qfund' ||
+        hash === '#q-fund-lending' ||
+        hash === '#q-fund-modernisation'
+      ) {
+        setIsQFundCaseStudyOpen(true);
+        setIsAxisAMCOpen(false);
+        setIsCrimeAnalyticsOpen(false);
+        setIsBOBCaseStudyOpen(false);
+        setIsEngineeringIntelligenceOpen(false);
+        setSelectedCaseStudy(null);
+        scrollToTop(true);
+      } else if (
+        hash === '#engineering-intelligence' ||
+        hash === '#engineering-intelligence-platform' ||
+        hash === '#ted-ai-platform'
+      ) {
+        setIsEngineeringIntelligenceOpen(true);
+        setIsAxisAMCOpen(false);
+        setIsCrimeAnalyticsOpen(false);
+        setIsBOBCaseStudyOpen(false);
+        setIsQFundCaseStudyOpen(false);
         setSelectedCaseStudy(null);
         scrollToTop(true);
       } else if (hash === '#solutions' || hash === '#systems') {
+        setIsAxisAMCOpen(false);
         setIsCrimeAnalyticsOpen(false);
         setIsBOBCaseStudyOpen(false);
+        setIsQFundCaseStudyOpen(false);
+        setIsEngineeringIntelligenceOpen(false);
         setSelectedCaseStudy(null);
         setActiveTab('systems');
         scrollToTop(true);
       } else if (hash === '#about') {
+        setIsAxisAMCOpen(false);
         setIsCrimeAnalyticsOpen(false);
         setIsBOBCaseStudyOpen(false);
+        setIsQFundCaseStudyOpen(false);
+        setIsEngineeringIntelligenceOpen(false);
         setSelectedCaseStudy(null);
         setActiveTab('about');
         scrollToTop(true);
       } else if (hash === '#home' || hash === '#work' || hash === '') {
+        setIsAxisAMCOpen(false);
         setIsCrimeAnalyticsOpen(false);
         setIsBOBCaseStudyOpen(false);
+        setIsQFundCaseStudyOpen(false);
+        setIsEngineeringIntelligenceOpen(false);
         setSelectedCaseStudy(null);
         setActiveTab('work');
         scrollToTop(true);
@@ -90,28 +148,67 @@ export default function App() {
   }, []);
 
   const handleSelectCaseStudy = (caseStudy: CaseStudy) => {
-    if (caseStudy.id === 'crime-analytics-platform') {
-      setIsCrimeAnalyticsOpen(true);
+    if (caseStudy.id === 'axis-amc-wealth' || caseStudy.id === 'axis-amc') {
+      setIsAxisAMCOpen(true);
+      setIsCrimeAnalyticsOpen(false);
       setIsBOBCaseStudyOpen(false);
+      setIsQFundCaseStudyOpen(false);
+      setIsEngineeringIntelligenceOpen(false);
+      setSelectedCaseStudy(null);
+      window.history.pushState(null, '', '#axis-amc');
+      scrollToTop();
+    } else if (caseStudy.id === 'crime-analytics-platform') {
+      setIsCrimeAnalyticsOpen(true);
+      setIsAxisAMCOpen(false);
+      setIsBOBCaseStudyOpen(false);
+      setIsQFundCaseStudyOpen(false);
+      setIsEngineeringIntelligenceOpen(false);
       setSelectedCaseStudy(null);
       window.history.pushState(null, '', '#crime-analytics');
       scrollToTop();
     } else if (caseStudy.id === 'bank-of-baroda-ux-audit') {
       setIsBOBCaseStudyOpen(true);
+      setIsAxisAMCOpen(false);
       setIsCrimeAnalyticsOpen(false);
+      setIsQFundCaseStudyOpen(false);
+      setIsEngineeringIntelligenceOpen(false);
       setSelectedCaseStudy(null);
       window.history.pushState(null, '', '#bob-epay-ux-audit');
       scrollToTop();
-    } else {
+    } else if (caseStudy.id === 'q-fund-lending') {
+      setIsQFundCaseStudyOpen(true);
+      setIsAxisAMCOpen(false);
+      setIsBOBCaseStudyOpen(false);
+      setIsCrimeAnalyticsOpen(false);
+      setIsEngineeringIntelligenceOpen(false);
+      setSelectedCaseStudy(null);
+      window.history.pushState(null, '', '#q-fund');
+      scrollToTop();
+    } else if (caseStudy.id === 'ted-ai-platform') {
+      setIsEngineeringIntelligenceOpen(true);
+      setIsAxisAMCOpen(false);
       setIsCrimeAnalyticsOpen(false);
       setIsBOBCaseStudyOpen(false);
+      setIsQFundCaseStudyOpen(false);
+      setSelectedCaseStudy(null);
+      window.history.pushState(null, '', '#engineering-intelligence');
+      scrollToTop();
+    } else {
+      setIsAxisAMCOpen(false);
+      setIsCrimeAnalyticsOpen(false);
+      setIsBOBCaseStudyOpen(false);
+      setIsQFundCaseStudyOpen(false);
+      setIsEngineeringIntelligenceOpen(false);
       setSelectedCaseStudy(caseStudy);
     }
   };
 
   const handleBackToWork = () => {
+    setIsAxisAMCOpen(false);
     setIsCrimeAnalyticsOpen(false);
     setIsBOBCaseStudyOpen(false);
+    setIsQFundCaseStudyOpen(false);
+    setIsEngineeringIntelligenceOpen(false);
     setSelectedCaseStudy(null);
     if (window.location.hash) {
       window.history.pushState(null, '', window.location.pathname);
@@ -120,26 +217,54 @@ export default function App() {
     scrollToTop();
   };
 
-  const handleNextFromCrimeAnalytics = () => {
-    setIsCrimeAnalyticsOpen(false);
+  const handleNextFromAxisAMC = () => {
+    setIsAxisAMCOpen(false);
     setIsBOBCaseStudyOpen(true);
     window.history.pushState(null, '', '#bob-epay-ux-audit');
-    scrollToTop();
+    scrollToTop(true);
   };
 
   const handleNextFromBOB = () => {
     setIsBOBCaseStudyOpen(false);
-    if (window.location.hash) {
-      window.history.pushState(null, '', window.location.pathname);
-    }
-    const axisProject = CASE_STUDIES.find((cs) => cs.id === 'axis-amc-wealth') || null;
-    setSelectedCaseStudy(axisProject);
+    setIsQFundCaseStudyOpen(true);
+    window.history.pushState(null, '', '#q-fund');
+    scrollToTop(true);
+  };
+
+  const handleNextFromCrimeAnalytics = () => {
+    setIsCrimeAnalyticsOpen(false);
+    setIsAxisAMCOpen(true);
+    window.history.pushState(null, '', '#axis-amc');
+    scrollToTop(true);
+  };
+
+  const handleNextFromQFund = () => {
+    setIsQFundCaseStudyOpen(false);
+    setIsEngineeringIntelligenceOpen(true);
+    window.history.pushState(null, '', '#engineering-intelligence');
+    scrollToTop(true);
+  };
+
+  const handleNextFromEngineeringIntelligence = () => {
+    setIsEngineeringIntelligenceOpen(false);
+    setIsCrimeAnalyticsOpen(true);
+    window.history.pushState(null, '', '#crime-analytics');
+    scrollToTop(true);
   };
 
   const handleTabChange = (tab: 'work' | 'systems' | 'about' | 'shop') => {
-    if (isCrimeAnalyticsOpen || isBOBCaseStudyOpen) {
+    if (
+      isAxisAMCOpen ||
+      isCrimeAnalyticsOpen ||
+      isBOBCaseStudyOpen ||
+      isQFundCaseStudyOpen ||
+      isEngineeringIntelligenceOpen
+    ) {
+      setIsAxisAMCOpen(false);
       setIsCrimeAnalyticsOpen(false);
       setIsBOBCaseStudyOpen(false);
+      setIsQFundCaseStudyOpen(false);
+      setIsEngineeringIntelligenceOpen(false);
       if (window.location.hash) {
         window.history.pushState(null, '', window.location.pathname);
       }
@@ -168,7 +293,14 @@ export default function App() {
 
       {/* Main View Area */}
       <main id="main-content" tabIndex={-1} className="flex-grow pt-20 flex flex-col w-full focus:outline-none">
-        {isCrimeAnalyticsOpen ? (
+        {isAxisAMCOpen ? (
+          /* Dedicated Axis AMC Case Study Page */
+          <AxisAMCCaseStudy
+            onBack={handleBackToWork}
+            onNextCaseStudy={handleNextFromAxisAMC}
+            onOpenContact={() => setIsContactOpen(true)}
+          />
+        ) : isCrimeAnalyticsOpen ? (
           /* Dedicated Crime Analytics Case Study Page */
           <CrimeAnalyticsCaseStudy
             onBack={handleBackToWork}
@@ -179,6 +311,20 @@ export default function App() {
           <BOBEpayCaseStudy
             onBack={handleBackToWork}
             onNextCaseStudy={handleNextFromBOB}
+          />
+        ) : isQFundCaseStudyOpen ? (
+          /* Dedicated Q-Fund Lending Platform Modernisation Case Study Page */
+          <QFundCaseStudy
+            onBack={handleBackToWork}
+            onNextCaseStudy={handleNextFromQFund}
+            onOpenContact={() => setIsContactOpen(true)}
+          />
+        ) : isEngineeringIntelligenceOpen ? (
+          /* Dedicated Engineering Intelligence Platform Case Study Page */
+          <EngineeringIntelligenceCaseStudy
+            onBack={handleBackToWork}
+            onNextCaseStudy={handleNextFromEngineeringIntelligence}
+            onOpenContact={() => setIsContactOpen(true)}
           />
         ) : (
           <>
@@ -201,14 +347,23 @@ export default function App() {
                 onOpenCrimeCaseStudy={() => {
                   setIsCrimeAnalyticsOpen(true);
                   setIsBOBCaseStudyOpen(false);
+                  setIsQFundCaseStudyOpen(false);
                   setSelectedCaseStudy(null);
                   window.history.pushState(null, '', '#crime-analytics');
                 }}
                 onOpenBOBCaseStudy={() => {
                   setIsBOBCaseStudyOpen(true);
                   setIsCrimeAnalyticsOpen(false);
+                  setIsQFundCaseStudyOpen(false);
                   setSelectedCaseStudy(null);
                   window.history.pushState(null, '', '#bob-epay-ux-audit');
+                }}
+                onOpenQFundCaseStudy={() => {
+                  setIsQFundCaseStudyOpen(true);
+                  setIsCrimeAnalyticsOpen(false);
+                  setIsBOBCaseStudyOpen(false);
+                  setSelectedCaseStudy(null);
+                  window.history.pushState(null, '', '#q-fund');
                 }}
               />
             )}

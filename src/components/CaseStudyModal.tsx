@@ -1,6 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { CaseStudy } from '../types';
-import { BankOfBarodaLogo, AxisAMCLogo } from './BrandLogos';
+import { 
+  BankOfBarodaLogo, 
+  AxisAMCLogo, 
+  TEDLogo, 
+  CrimeAnalyticsLogo, 
+  QFundLogo 
+} from './BrandLogos';
+
 
 interface CaseStudyModalProps {
   caseStudy: CaseStudy | null;
@@ -80,10 +87,20 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
               {caseStudy.id === 'axis-amc-wealth' && (
                 <AxisAMCLogo className="h-9 sm:h-11 w-auto" />
               )}
+              {caseStudy.id === 'ted-ai-platform' && (
+                <TEDLogo className="h-9 sm:h-11 w-auto" />
+              )}
+              {caseStudy.id === 'crime-analytics-platform' && (
+                <CrimeAnalyticsLogo className="h-9 sm:h-11 w-auto" />
+              )}
+              {caseStudy.id === 'q-fund-lending' && (
+                <QFundLogo className="h-9 sm:h-11 w-auto" />
+              )}
               <h2 id="modal-case-study-title" className="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight">
                 {caseStudy.title}
               </h2>
             </div>
+
             <p className="font-body-md text-base sm:text-xl text-zinc-200 max-w-2xl">
               {caseStudy.subtitle}
             </p>

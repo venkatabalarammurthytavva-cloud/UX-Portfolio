@@ -5,8 +5,8 @@ import {
   BankOfBarodaLogo, 
   AxisAMCLogo, 
   TEDLogo, 
-  FinovationLogo, 
-  CrimeAnalyticsLogo 
+  CrimeAnalyticsLogo,
+  QFundLogo
 } from './BrandLogos';
 
 interface FeaturedWorkProps {
@@ -24,28 +24,8 @@ interface ProjectTheme {
 }
 
 const PROJECT_THEMES: Record<string, ProjectTheme> = {
-  'ted-ai-platform': {
-    // Rich Deep Forest Emerald (Vivid & atmospheric, matching Finovation intensity)
-    bgBase: '#051c14',
-    ambientPrimary: 'rgba(16, 185, 129, 0.48)',
-    ambientSecondary: 'rgba(52, 211, 153, 0.25)',
-    accentColor: '#34d399',
-    tagline: 'Value Stream AI',
-    accentBadgeBg: 'rgba(16, 185, 129, 0.20)',
-    badgeTextColor: '#6ee7b7'
-  },
-  'bank-of-baroda-ux-audit': {
-    // Luminous Sunset Amber & Terracotta (Rich warmth and depth matching Finovation)
-    bgBase: '#220e05',
-    ambientPrimary: 'rgba(249, 115, 22, 0.52)',
-    ambientSecondary: 'rgba(251, 146, 60, 0.26)',
-    accentColor: '#fb923c',
-    tagline: 'Banking Experience Audit',
-    accentBadgeBg: 'rgba(249, 115, 22, 0.20)',
-    badgeTextColor: '#fdba74'
-  },
   'axis-amc-wealth': {
-    // Luminous Royal Wine & Ruby Rose (Deep vibrant radiance matching Finovation)
+    // Luminous Royal Wine & Ruby Rose
     bgBase: '#1f0616',
     ambientPrimary: 'rgba(244, 63, 94, 0.52)',
     ambientSecondary: 'rgba(251, 113, 133, 0.26)',
@@ -54,18 +34,38 @@ const PROJECT_THEMES: Record<string, ProjectTheme> = {
     accentBadgeBg: 'rgba(244, 63, 94, 0.20)',
     badgeTextColor: '#fda4af'
   },
-  'finovation-platform': {
-    // Royal Sapphire & Cobalt Reference Benchmark
-    bgBase: '#051329',
-    ambientPrimary: 'rgba(59, 130, 246, 0.48)',
-    ambientSecondary: 'rgba(96, 165, 250, 0.24)',
-    accentColor: '#60a5fa',
-    tagline: 'Lending Operations',
-    accentBadgeBg: 'rgba(59, 130, 246, 0.20)',
-    badgeTextColor: '#93c5fd'
+  'bank-of-baroda-ux-audit': {
+    // Luminous Sunset Amber & Terracotta
+    bgBase: '#220e05',
+    ambientPrimary: 'rgba(249, 115, 22, 0.52)',
+    ambientSecondary: 'rgba(251, 146, 60, 0.26)',
+    accentColor: '#fb923c',
+    tagline: 'Banking Experience Audit',
+    accentBadgeBg: 'rgba(249, 115, 22, 0.20)',
+    badgeTextColor: '#fdba74'
+  },
+  'q-fund-lending': {
+    // Deep Cyan & Electric Turquoise
+    bgBase: '#041c24',
+    ambientPrimary: 'rgba(6, 182, 212, 0.50)',
+    ambientSecondary: 'rgba(34, 211, 238, 0.25)',
+    accentColor: '#22d3ee',
+    tagline: '$28B+ Lending Operations',
+    accentBadgeBg: 'rgba(6, 182, 212, 0.20)',
+    badgeTextColor: '#67e8f9'
+  },
+  'ted-ai-platform': {
+    // Rich Deep Forest Emerald
+    bgBase: '#051c14',
+    ambientPrimary: 'rgba(16, 185, 129, 0.48)',
+    ambientSecondary: 'rgba(52, 211, 153, 0.25)',
+    accentColor: '#34d399',
+    tagline: 'Value Stream AI',
+    accentBadgeBg: 'rgba(16, 185, 129, 0.20)',
+    badgeTextColor: '#6ee7b7'
   },
   'crime-analytics-platform': {
-    // Luminous Topaz Gold & Warm Amber Reference Benchmark
+    // Luminous Topaz Gold & Warm Amber
     bgBase: '#1a1504',
     ambientPrimary: 'rgba(245, 180, 20, 0.50)',
     ambientSecondary: 'rgba(251, 191, 36, 0.25)',
@@ -87,7 +87,7 @@ const DEFAULT_THEME: ProjectTheme = {
 };
 
 export const FeaturedWork: React.FC<FeaturedWorkProps> = ({ onSelectCaseStudy }) => {
-  const [activeProjectId, setActiveProjectId] = useState<string>(CASE_STUDIES[0]?.id || 'ted-ai-platform');
+  const [activeProjectId, setActiveProjectId] = useState<string>(CASE_STUDIES[0]?.id || 'axis-amc-wealth');
   const projectRefs = useRef<Map<string, HTMLElement>>(new Map());
 
   // Set up intersection observer & scroll tracking to smoothly transition background
@@ -127,12 +127,12 @@ export const FeaturedWork: React.FC<FeaturedWorkProps> = ({ onSelectCaseStudy })
 
   const getProjectMetadata = (project: CaseStudy) => {
     switch (project.id) {
-      case 'ted-ai-platform':
+      case 'axis-amc-wealth':
         return {
-          company: 'TED Intelligence',
+          company: 'Axis AMC',
           readTime: '5 min',
-          LogoComponent: TEDLogo,
-          headline: project.subtitle || project.title,
+          LogoComponent: AxisAMCLogo,
+          headline: project.subtitle || 'Wealth Management & Investment Experience',
         };
       case 'bank-of-baroda-ux-audit':
         return {
@@ -141,19 +141,12 @@ export const FeaturedWork: React.FC<FeaturedWorkProps> = ({ onSelectCaseStudy })
           LogoComponent: BankOfBarodaLogo,
           headline: project.subtitle || 'Making everyday banking easier to navigate',
         };
-      case 'axis-amc-wealth':
+      case 'ted-ai-platform':
         return {
-          company: 'Axis AMC',
+          company: 'TED Intelligence',
           readTime: '5 min',
-          LogoComponent: AxisAMCLogo,
-          headline: project.subtitle || 'Wealth Management & Investment Experience',
-        };
-      case 'finovation-platform':
-        return {
-          company: 'Finovation',
-          readTime: '4 min',
-          LogoComponent: FinovationLogo,
-          headline: project.subtitle || 'Lending & Business Management Platform',
+          LogoComponent: TEDLogo,
+          headline: project.subtitle || project.title,
         };
       case 'crime-analytics-platform':
         return {
@@ -162,6 +155,14 @@ export const FeaturedWork: React.FC<FeaturedWorkProps> = ({ onSelectCaseStudy })
           LogoComponent: CrimeAnalyticsLogo,
           headline: project.subtitle || 'Data-Driven Crime Insights & Analytics Platform',
         };
+      case 'q-fund-lending':
+        return {
+          company: 'Q-Fund',
+          readTime: '5 min',
+          LogoComponent: QFundLogo,
+          headline: project.subtitle || 'Lending Workflows & $28B+ Loan Origination Platform',
+        };
+
       default:
         return {
           company: project.team || project.category || 'Product Design',
@@ -235,7 +236,7 @@ export const FeaturedWork: React.FC<FeaturedWorkProps> = ({ onSelectCaseStudy })
                 aria-labelledby={`project-headline-${project.id}`}
                 className="w-full flex flex-col group scroll-mt-20 justify-between transition-all duration-500 relative"
               >
-                {/* Dedicated Overhead Card Lighting Source (Identical top-center 50% origin for each card, matching Finovation) */}
+                {/* Dedicated Overhead Card Lighting Source (Identical top-center 50% origin for each card) */}
                 <div 
                   className="absolute -top-12 left-1/2 -translate-x-1/2 w-[92%] sm:w-[88%] h-[300px] rounded-full blur-[95px] pointer-events-none transition-opacity duration-700 -z-10"
                   style={{

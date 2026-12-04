@@ -1,4 +1,5 @@
-import React, { useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
+import evidenceBoardVisual from '../assets/images/crime_investigation_evidence_board.png';
 
 interface CrimeAnalyticsCaseStudyProps {
   onBack: () => void;
@@ -9,10 +10,25 @@ export const CrimeAnalyticsCaseStudy: React.FC<CrimeAnalyticsCaseStudyProps> = (
   onBack,
   onNextCaseStudy,
 }) => {
+  const [selectedImage, setSelectedImage] = useState<{ src: string; caption: string } | null>(null);
+
   // Scroll to top on mount
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, []);
+
+  // Close lightbox on Escape key
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSelectedImage(null);
+      }
+    };
+    if (selectedImage) {
+      window.addEventListener('keydown', handleKeyDown);
+    }
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedImage]);
 
   return (
     <article className="relative w-full bg-[#09090b] text-[#e4e4e7] min-h-screen selection:bg-amber-500/25 selection:text-amber-200">
@@ -72,11 +88,64 @@ export const CrimeAnalyticsCaseStudy: React.FC<CrimeAnalyticsCaseStudyProps> = (
             </div>
           </div>
 
-          {/* Role & Tags Bar */}
-          <div className="py-5 border-y border-white/10">
-            <div className="text-xs sm:text-sm text-amber-400 font-medium tracking-wide">
-              <strong>Senior Product Designer · UX Research · UX Audit · Competitive Analysis · Information Architecture · Interaction Design · Data Visualisation · AI Analytics · Design System</strong>
+          {/* Evidence Board Visual — Rounded 24px */}
+          <img
+            src={evidenceBoardVisual}
+            alt="Crime Investigation evidence board showing linked leads, suspects, maps, and evidence threads"
+            className="w-full max-w-[900px] h-auto object-contain rounded-[24px] shadow-2xl cursor-pointer hover:opacity-95 transition-opacity"
+            onClick={() => setSelectedImage({
+              src: evidenceBoardVisual,
+              caption: 'Crime Investigation Evidence Board — Connecting leads, suspects, locations, and incident intelligence'
+            })}
+            loading="lazy"
+          />
+
+          {/* Project Metadata — Company, Role, Team, Read (Horizontal) */}
+          <div className="py-5 border-y border-white/10 max-w-[900px]">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-xs sm:text-sm">
+              <div className="space-y-1">
+                <span className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                  Company
+                </span>
+                <span className="block text-sm sm:text-base font-medium text-white leading-snug">
+                  Law Enforcement & Public Safety Intelligence Platform
+                </span>
+              </div>
+              <div className="space-y-1">
+                <span className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                  Role
+                </span>
+                <span className="block text-sm sm:text-base font-medium text-white leading-snug">
+                  Senior Product Designer
+                </span>
+              </div>
+              <div className="space-y-1">
+                <span className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                  Team
+                </span>
+                <span className="block text-sm sm:text-base font-medium text-white leading-snug">
+                  Designers, Researchers, Intelligence Analysts & Law Enforcement SMEs
+                </span>
+              </div>
+              <div className="space-y-1">
+                <span className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                  Read
+                </span>
+                <span className="block text-sm sm:text-base font-medium text-white leading-snug">
+                  10 min
+                </span>
+              </div>
             </div>
+          </div>
+
+          {/* Confidentiality Notice */}
+          <div className="p-5 sm:p-6 rounded-2xl bg-[#111114] border border-white/10 border-l-4 border-l-amber-400 max-w-[900px] space-y-2">
+            <h3 className="text-sm sm:text-base font-bold text-white tracking-wide">
+              Confidentiality Notice
+            </h3>
+            <p className="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed">
+              Due to NDA and confidentiality requirements, actual product screens, investigation data and internal workflows cannot be shared publicly. The visuals presented in this case study are illustrative and have been recreated to explain the design approach, product functionality and user experience while protecting sensitive information.
+            </p>
           </div>
         </section>
 
@@ -377,6 +446,39 @@ export const CrimeAnalyticsCaseStudy: React.FC<CrimeAnalyticsCaseStudyProps> = (
         </div>
 
       </div>
+
+      {/* Lightbox Modal */}
+      {selectedImage && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 sm:p-8 backdrop-blur-md cursor-pointer animate-fadeIn"
+          onClick={() => setSelectedImage(null)}
+        >
+          <div
+            className="relative max-w-6xl max-h-[90vh] flex flex-col items-center cursor-default"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={() => setSelectedImage(null)}
+              className="absolute -top-12 right-0 text-white/70 hover:text-white p-2 rounded-full hover:bg-white/10 transition-colors"
+              aria-label="Close modal"
+            >
+              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+            <img
+              src={selectedImage.src}
+              alt={selectedImage.caption}
+              className="max-h-[80vh] w-auto max-w-full object-contain rounded-xl shadow-2xl"
+            />
+            {selectedImage.caption && (
+              <p className="mt-4 text-center text-sm sm:text-base text-zinc-300 font-medium max-w-2xl px-4">
+                {selectedImage.caption}
+              </p>
+            )}
+          </div>
+        </div>
+      )}
     </article>
   );
 };

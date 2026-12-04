@@ -151,6 +151,24 @@ export const CrimeAnalyticsLogo: React.FC<LogoProps> = ({
   );
 };
 
+export const QFundLogo: React.FC<LogoProps> = ({ 
+  className = "h-5 w-auto" 
+}) => {
+  return (
+    <span 
+      className={`inline-flex items-center justify-center flex-shrink-0 align-middle rounded-full w-5 h-5 bg-gradient-to-tr from-[#0891b2] to-[#06b6d4] shadow-sm ${className}`} 
+      title="Q-Fund Lending Platform" 
+      aria-label="Q-Fund Emblem"
+    >
+      <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="11" cy="11" r="7" />
+        <line x1="16" y1="16" x2="21" y2="21" />
+      </svg>
+    </span>
+  );
+};
+
+
 export const SpotifyLogo: React.FC<LogoProps> = ({
   className = "w-5 h-5"
 }) => {

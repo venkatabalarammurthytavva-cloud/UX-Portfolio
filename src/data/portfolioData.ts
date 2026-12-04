@@ -2,8 +2,8 @@ import { CaseStudy, ShopItem, MusicTrack, DesignToken, MusicPlatformPlaylist } f
 import tedVisual from '../assets/images/ted_platform_visual_1788106429517.jpg';
 import bobVisual from '../assets/images/bob_banking_audit_1788106457893.jpg';
 import axisVisual from '../assets/images/axis_amc_wealth_1788106472766.jpg';
-import finovationVisual from '../assets/images/finovation_platform_1788106489570.jpg';
 import crimeVisual from '../assets/images/crime_analytics_visual_1788106508732.jpg';
+import qfundVisual from '../assets/images/qfund_lending_platform.svg';
 
 export const PROFILE_IMAGE = "https://lh3.googleusercontent.com/aida-public/AB6AXuCfyn6AHFwsnb8ed7fqgaJGMHPFsXxZds6ejl0tDmO1tHjyCpgc2BCmZBlbSI0vQ_xCWpuiMvP9KZv23C_coIlbTNR96LdwCurHmYs3wE_ssic7qTj4e3_jolxtUOWms8mYyvxEJ_7tbJ3NHLm-VTQbsyiiKbT76iZokRYzNqZXBrsz3xYCQiE71mTbDoWpx77Jrqhq7Nac3EhK-R46R8Ls_clzVgDf6fqVlcNcBDeckfeTl5V2nIR50algAyaw4X61";
 
@@ -135,35 +135,35 @@ export const DOMAINS_WORKED_UPON: DomainCapability[] = [
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
-    id: "ted-ai-platform",
-    title: "TED",
-    subtitle: "AI-Powered Value Stream Intelligence & Enterprise Observability Platform",
-    category: "Enterprise",
+    id: "axis-amc-wealth",
+    title: "Axis AMC",
+    subtitle: "Building a Unified Digital Investment Experience",
+    category: "Wealth Management",
     indexNumber: "01 / 05",
-    team: "Enterprise Intelligence",
-    bgImage: tedVisual,
+    team: "Wealth Tech",
+    bgImage: axisVisual,
     isLocked: false,
     metrics: [
-      { label: "Engineering Velocity", value: "+30%" },
-      { label: "DevOps Tool Integrations", value: "200+" },
-      { label: "Telemetry Latency", value: "<1.2s" },
-      { label: "Design System", value: "0 to 1" }
+      { label: "QAAUM Ecosystem", value: "₹3.6L+ Cr" },
+      { label: "Digital Inflow Growth", value: "+45%" },
+      { label: "Onboarding Speed", value: "3.2x Faster" },
+      { label: "Order Execution", value: "99.8%" }
     ],
-    overview: "Architected the zero-to-one product experience and comprehensive design system for TED, an AI-powered Value Stream Intelligence and maturity assessment workstation.",
-    challenge: "Enterprise engineering leaders lacked end-to-end visibility into software delivery bottlenecks across hundreds of disconnected developer tools and CI/CD pipelines.",
-    solution: "Engineered an intuitive intelligence suite featuring automated bottleneck discovery, proactive telemetry dashboards, and multi-tier developer productivity governance.",
+    overview: "End-to-end digital wealth management journeys and institutional investment portal catering to the ₹3.6L+ Cr QAAUM ecosystem, including GIFT City and MSME investment avenues.",
+    challenge: "High-net-worth and institutional investors needed to monitor complex multi-asset allocations and offshore funds without navigating cluttered legacy financial tables.",
+    solution: "Created a high-density, data-dense portfolio workstation featuring interactive asset allocation curves, real-time NAV tracking, and streamlined GIFT City onboarding.",
     impact: [
-      "Enabled client organizations to achieve 30% higher development velocity and workflow transparency.",
-      "Unified telemetry pipelines from 200+ developer platforms into actionable executive insights.",
-      "Built scalable design token architecture and component library from the ground up."
+      "Streamlined high-volume institutional investor journeys and GIFT City onboarding workflows.",
+      "Visualized deep multi-asset portfolio telemetry with responsive, real-time interactive charts.",
+      "Increased self-serve digital portfolio rebalancing among institutional investors."
     ],
-    tags: ["Enterprise AI", "Value Stream Intelligence", "DevOps Observability", "Design Systems"],
-    galleryImages: [tedVisual],
+    tags: ["Wealth Management", "Asset Allocation", "Financial Dashboards", "Data Visualization", "FinTech"],
+    galleryImages: [axisVisual],
     architecture: {
-      componentsCount: 420,
-      tokensCount: 165,
-      figmaVariants: 1350,
-      frameworks: ["React", "TypeScript", "Tailwind CSS", "Recharts"]
+      componentsCount: 280,
+      tokensCount: 98,
+      figmaVariants: 780,
+      frameworks: ["React", "D3.js", "Tailwind CSS", "Recharts"]
     }
   },
   {
@@ -199,67 +199,67 @@ export const CASE_STUDIES: CaseStudy[] = [
     }
   },
   {
-    id: "axis-amc-wealth",
-    title: "Axis AMC",
-    subtitle: "Wealth Management & Investment Experience",
-    category: "Wealth Management",
+    id: "q-fund-lending",
+    title: "Q-Fund",
+    subtitle: "Lending Workflows & $28B+ Loan Origination Platform",
+    category: "FinTech",
     indexNumber: "03 / 05",
-    team: "Wealth Tech",
-    bgImage: axisVisual,
+    team: "Lending & Credit Operations",
+    bgImage: qfundVisual,
     isLocked: false,
     metrics: [
-      { label: "QAAUM Ecosystem", value: "₹3.6L+ Cr" },
-      { label: "Digital Inflow Growth", value: "+45%" },
-      { label: "Onboarding Speed", value: "3.2x Faster" },
-      { label: "Order Execution", value: "99.8%" }
+      { label: "Total Disbursements", value: "$28B+" },
+      { label: "Underwriting Latency", value: "-54%" },
+      { label: "Audit Accuracy", value: "100%" },
+      { label: "Lending Track Record", value: "15+ Years" }
     ],
-    overview: "End-to-end digital wealth management journeys and institutional investment portal catering to the ₹3.6L+ Cr QAAUM ecosystem, including GIFT City and MSME investment avenues.",
-    challenge: "High-net-worth and institutional investors needed to monitor complex multi-asset allocations and offshore funds without navigating cluttered legacy financial tables.",
-    solution: "Created a high-density, data-dense portfolio workstation featuring interactive asset allocation curves, real-time NAV tracking, and streamlined GIFT City onboarding.",
+    overview: "End-to-end digital lending and loan origination workstation supporting over $28B+ in disbursements, transforming 15-year-old loan origination workflows into modern, high-throughput credit operations.",
+    challenge: "Underwriters, credit officers, and operations teams handled high-stakes lending decisions across fragmented legacy interfaces, leading to slow turnaround times and high cognitive fatigue.",
+    solution: "Redesigned the loan origination lifecycle with unified credit assessment queues, automated risk scoring, real-time collateral tracking, and streamlined borrower verification.",
     impact: [
-      "Streamlined high-volume institutional investor journeys and GIFT City onboarding workflows.",
-      "Visualized deep multi-asset portfolio telemetry with responsive, real-time interactive charts.",
-      "Increased self-serve digital portfolio rebalancing among institutional investors."
+      "Supported $28B+ in total loan disbursements with zero compliance discrepancies.",
+      "Cut institutional underwriting cycle times by 54% through unified decision workstations.",
+      "Streamlined multi-tier credit committee reviews and automated portfolio risk telemetry."
     ],
-    tags: ["Wealth Management", "Asset Allocation", "Financial Dashboards", "Data Visualization", "FinTech"],
-    galleryImages: [axisVisual],
+    tags: ["Lending Workflows", "Loan Origination", "Credit Scoring", "Risk Underwriting", "FinTech"],
+    galleryImages: [qfundVisual],
     architecture: {
-      componentsCount: 280,
-      tokensCount: 98,
-      figmaVariants: 780,
-      frameworks: ["React", "D3.js", "Tailwind CSS", "Recharts"]
+      componentsCount: 340,
+      tokensCount: 130,
+      figmaVariants: 980,
+      frameworks: ["React", "TypeScript", "Tailwind CSS", "Recharts"]
     }
   },
   {
-    id: "finovation-platform",
-    title: "Finovation Platform",
-    subtitle: "Lending & Business Management Platform",
-    category: "Enterprise Platform",
+    id: "ted-ai-platform",
+    title: "TED",
+    subtitle: "AI-Powered Value Stream Intelligence & Enterprise Observability Platform",
+    category: "Enterprise",
     indexNumber: "04 / 05",
-    team: "Enterprise FinTech",
-    bgImage: finovationVisual,
+    team: "Enterprise Intelligence",
+    bgImage: tedVisual,
     isLocked: false,
     metrics: [
-      { label: "Disbursements Handled", value: "$28B+" },
-      { label: "Underwriting Latency", value: "-54%" },
-      { label: "Audit Accuracy", value: "100%" },
-      { label: "Enterprise Teams", value: "18 Teams" }
+      { label: "Engineering Velocity", value: "+30%" },
+      { label: "DevOps Tool Integrations", value: "200+" },
+      { label: "Telemetry Latency", value: "<1.2s" },
+      { label: "Design System", value: "0 to 1" }
     ],
-    overview: "Enterprise-grade financial operations and lending workstation designed to support multi-million dollar disbursements with automated risk underwriting and audit trails.",
-    challenge: "Underwriters and operations managers navigated disjointed tools, leading to operational friction, manual data entry errors, and slow disbursement turnarounds.",
-    solution: "Architected a unified enterprise workstation featuring visual workflow builders, multi-tier approval matrixes, automated rule engines, and instant compliance logging.",
+    overview: "Architected the zero-to-one product experience and comprehensive design system for TED, an AI-powered Value Stream Intelligence and maturity assessment workstation.",
+    challenge: "Enterprise engineering leaders lacked end-to-end visibility into software delivery bottlenecks across hundreds of disconnected developer tools and CI/CD pipelines.",
+    solution: "Engineered an intuitive intelligence suite featuring automated bottleneck discovery, proactive telemetry dashboards, and multi-tier developer productivity governance.",
     impact: [
-      "Cut institutional underwriting cycle times by more than half through intelligent automation.",
-      "Delivered a component-driven enterprise design system adopted across multiple financial product suites.",
-      "Enabled seamless auditability and role-based access control for compliance teams."
+      "Enabled client organizations to achieve 30% higher development velocity and workflow transparency.",
+      "Unified telemetry pipelines from 200+ developer platforms into actionable executive insights.",
+      "Built scalable design token architecture and component library from the ground up."
     ],
-    tags: ["Enterprise Platform", "Lending Workflows", "Design Systems", "FinTech Architecture"],
-    galleryImages: [finovationVisual],
+    tags: ["Enterprise AI", "Value Stream Intelligence", "DevOps Observability", "Design Systems"],
+    galleryImages: [tedVisual],
     architecture: {
-      componentsCount: 390,
-      tokensCount: 145,
-      figmaVariants: 1100,
-      frameworks: ["React", "TypeScript", "Tailwind CSS", "Motion"]
+      componentsCount: 420,
+      tokensCount: 165,
+      figmaVariants: 1350,
+      frameworks: ["React", "TypeScript", "Tailwind CSS", "Recharts"]
     }
   },
   {

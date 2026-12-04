@@ -9,18 +9,21 @@ import crimeEvidenceWall from '../assets/images/crime_intel_evidence_wall_178818
 import bobVisual from '../assets/images/bob_banking_audit_1788106457893.jpg';
 import tedVisual from '../assets/images/ted_platform_visual_1788106429517.jpg';
 import axisVisual from '../assets/images/axis_amc_wealth_1788106472766.jpg';
-import finovationVisual from '../assets/images/finovation_platform_1788106489570.jpg';
+import qfundVisual from '../assets/images/qfund_lending_platform.svg';
+
 
 interface SolutionsPageProps {
   onSelectCaseStudy?: (caseStudy: CaseStudy) => void;
   onOpenCrimeCaseStudy?: () => void;
   onOpenBOBCaseStudy?: () => void;
+  onOpenQFundCaseStudy?: () => void;
 }
 
 export const SolutionsPage: React.FC<SolutionsPageProps> = ({
   onSelectCaseStudy,
   onOpenCrimeCaseStudy,
   onOpenBOBCaseStudy,
+  onOpenQFundCaseStudy,
 }) => {
   // Scroll to top on mount
   useEffect(() => {
@@ -45,11 +48,22 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
     }
   };
 
+  const handleOpenQFund = () => {
+    if (onOpenQFundCaseStudy) {
+      onOpenQFundCaseStudy();
+    } else if (onSelectCaseStudy) {
+      const cs = CASE_STUDIES.find((c) => c.id === 'q-fund-lending');
+      if (cs) onSelectCaseStudy(cs);
+    }
+  };
+
   const handleOpenProject = (id: string) => {
     if (id === 'crime-analytics-platform') {
       handleOpenCrime();
     } else if (id === 'bank-of-baroda-ux-audit') {
       handleOpenBOB();
+    } else if (id === 'q-fund-lending') {
+      handleOpenQFund();
     } else if (onSelectCaseStudy) {
       const cs = CASE_STUDIES.find((c) => c.id === id);
       if (cs) onSelectCaseStudy(cs);
@@ -65,51 +79,30 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
       <div className="max-w-[740px] mx-auto px-5 sm:px-6 pt-10 sm:pt-14 pb-28 sm:pb-36 flex flex-col divide-y divide-white/[0.07]">
         
         {/* =========================================================================
-            SOLUTION 01: Crime Investigation Platform
+            SOLUTION 01: Axis AMC Wealth Management
         ========================================================================= */}
         <article id="solution-01" className="pb-24 sm:pb-32 flex flex-col gap-6 sm:gap-7">
           {/* Header metadata */}
           <div className="space-y-2">
             <div className="text-xs uppercase tracking-[0.18em] text-zinc-400 font-medium font-label-caps">
-              SEPTEMBER 2024 · BIG DATA & INTELLIGENCE
+              NOVEMBER 2022 · WEALTH & ASSET MANAGEMENT
             </div>
 
             <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-bold text-white tracking-tight leading-tight">
-              Crime Investigation Platform: Making complex intelligence easier to act on
+              Axis AMC: Wealth management & institutional portfolio workstation
             </h2>
 
             <p className="text-sm text-zinc-400 font-normal">
-              Lead UX & Systems Designer · Law Enforcement Intelligence Console & Entity Graphs
+              Lead Product Designer · Multi-Asset Allocation, Interactive Telemetry & GIFT City
             </p>
           </div>
 
-          {/* Visual composition: Grouped screenshots with rounded corners and consistent width */}
-          <div className="flex flex-col gap-3 sm:gap-4 my-2">
-            {/* Row 1: Side-by-side details (Entity link-analysis graph & evidence board) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-              <div className="rounded-xl overflow-hidden border border-white/10 bg-[#161618] shadow-lg aspect-[4/3]">
-                <img
-                  src={crimeComplexGraph}
-                  alt="Crime Investigation Platform entity relationship graph"
-                  className="w-full h-full object-cover object-center"
-                  loading="eager"
-                />
-              </div>
-              <div className="rounded-xl overflow-hidden border border-white/10 bg-[#161618] shadow-lg aspect-[4/3]">
-                <img
-                  src={crimeEvidenceWall}
-                  alt="Crime Investigation Platform lead correlation and evidence board"
-                  className="w-full h-full object-cover object-center"
-                  loading="eager"
-                />
-              </div>
-            </div>
-
-            {/* Row 2: Full-width operations console */}
+          {/* Visual composition: Large high-resolution visual */}
+          <div className="my-2 w-full">
             <div className="rounded-xl sm:rounded-2xl overflow-hidden border border-white/10 bg-[#161618] shadow-xl w-full">
               <img
-                src={crimeVisual}
-                alt="Crime Investigation Platform primary geospatial intelligence operations console"
+                src={axisVisual}
+                alt="Axis AMC wealth management workstation and institutional investment experience"
                 className="w-full h-auto object-cover"
                 loading="eager"
               />
@@ -120,17 +113,17 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
           <div className="space-y-3.5 text-[15px] sm:text-base text-zinc-300 font-normal leading-relaxed">
             <p>
               <strong className="text-white font-semibold">Challenge: </strong>
-              Law enforcement teams—including detectives, intelligence analysts, and patrol officers—struggled to correlate leads across fragmented cross-jurisdictional datasets. Navigating through disconnected tools for people, vehicles, locations, and incident timelines created significant cognitive drag and delayed time-critical field decisions.
+              High-net-worth and institutional investors needed to monitor complex multi-asset allocations, NAV benchmarks, and offshore funds without navigating cluttered legacy financial tables, obscuring performance attribution and delaying capital allocations.
             </p>
 
             <p>
               <strong className="text-white font-semibold">Action: </strong>
-              Architected a high-density, dark-mode geospatial intelligence console from the ground up. Introduced interactive entity relationship graphs, unified multi-parameter search, incident timeline reconstruction, and progressive disclosure to streamline complex investigative inquiries.
+              Created a high-density, data-dense portfolio workstation featuring interactive asset allocation curves, real-time NAV tracking, historical scenario modeling, and streamlined GIFT City investor onboarding.
             </p>
 
             <p>
               <strong className="text-white font-semibold">Result: </strong>
-              Unified intelligence workflows across 2,100+ law enforcement agencies and 1B+ records, reduced incident pattern recognition time from hours to minutes, and drove ~$2.5M in enterprise commercial contracts.
+              Transformed digital investment journeys for a ₹3.6L+ Cr QAAUM ecosystem, delivering +45% digital inflow growth and accelerating institutional onboarding by 3.2x.
             </p>
           </div>
 
@@ -138,11 +131,11 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
           <div className="pt-1">
             <button
               type="button"
-              onClick={handleOpenCrime}
+              onClick={() => handleOpenProject('axis-amc-wealth')}
               className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-400 hover:text-emerald-300 transition-colors py-1 focus:outline-none focus:underline"
-              aria-label="View full Crime Investigation Platform case study"
+              aria-label="View Axis AMC project details"
             >
-              <span>View Full Case Study</span>
+              <span>View Project Details</span>
               <span aria-hidden="true">→</span>
             </button>
           </div>
@@ -212,9 +205,72 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
         </article>
 
         {/* =========================================================================
-            SOLUTION 03: TED AI Platform
+            SOLUTION 03: Q-Fund Lending Platform
         ========================================================================= */}
         <article id="solution-03" className="pt-20 sm:pt-28 pb-24 sm:pb-32 flex flex-col gap-6 sm:gap-7">
+          {/* Header metadata */}
+          <div className="space-y-2">
+            <div className="text-xs uppercase tracking-[0.18em] text-zinc-400 font-medium font-label-caps">
+              MAY 2021 · FINTECH & LENDING WORKFLOWS
+            </div>
+
+            <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-bold text-white tracking-tight leading-tight">
+              Q-Fund: $28B+ Digital lending workstation & automated loan origination platform
+            </h2>
+
+            <p className="text-sm text-zinc-400 font-normal">
+              Senior UI/UX Designer · Lending Workflows, Risk Scoring & Institutional Disbursals
+            </p>
+          </div>
+
+          {/* Visual composition: Large high-resolution visual */}
+          <div className="my-2 w-full">
+            <div className="rounded-xl sm:rounded-2xl overflow-hidden border border-white/10 bg-[#161618] shadow-xl w-full">
+              <img
+                src={qfundVisual}
+                alt="Q-Fund digital lending workstation and $28B+ loan origination platform"
+                className="w-full h-auto object-cover"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          {/* Editorial Challenge / Action / Result */}
+          <div className="space-y-3.5 text-[15px] sm:text-base text-zinc-300 font-normal leading-relaxed">
+            <p>
+              <strong className="text-white font-semibold">Challenge: </strong>
+              Underwriters, loan officers, and credit committees relied on a 15-year-old legacy lending platform with high cognitive friction, manual data verification, and slow turnaround times on multi-million dollar institutional credit facilities.
+            </p>
+
+            <p>
+              <strong className="text-white font-semibold">Action: </strong>
+              Transformed the loan origination lifecycle into an end-to-end digital workstation with automated credit scoring algorithms, live debt-service coverage telemetry, multi-tier committee queues, and real-time wire clearing.
+            </p>
+
+            <p>
+              <strong className="text-white font-semibold">Result: </strong>
+              Successfully powered over $28B+ in cumulative platform disbursements with 100% audit accuracy, cut institutional loan underwriting cycle times by 54%, and achieved rapid adoption across 48,000+ active facilities.
+            </p>
+          </div>
+
+          {/* Editorial navigation trigger */}
+          <div className="pt-1">
+            <button
+              type="button"
+              onClick={handleOpenQFund}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-400 hover:text-emerald-300 transition-colors py-1 focus:outline-none focus:underline"
+              aria-label="View full Q-Fund case study"
+            >
+              <span>View Full Case Study</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+
+        {/* =========================================================================
+            SOLUTION 04: TED AI Platform
+        ========================================================================= */}
+        <article id="solution-04" className="pt-20 sm:pt-28 pb-24 sm:pb-32 flex flex-col gap-6 sm:gap-7">
           {/* Header metadata */}
           <div className="space-y-2">
             <div className="text-xs uppercase tracking-[0.18em] text-zinc-400 font-medium font-label-caps">
@@ -275,93 +331,51 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
         </article>
 
         {/* =========================================================================
-            SOLUTION 04: Axis AMC Wealth Management
-        ========================================================================= */}
-        <article id="solution-04" className="pt-20 sm:pt-28 pb-24 sm:pb-32 flex flex-col gap-6 sm:gap-7">
-          {/* Header metadata */}
-          <div className="space-y-2">
-            <div className="text-xs uppercase tracking-[0.18em] text-zinc-400 font-medium font-label-caps">
-              NOVEMBER 2022 · WEALTH & ASSET MANAGEMENT
-            </div>
-
-            <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-bold text-white tracking-tight leading-tight">
-              Axis AMC: Wealth management & institutional portfolio workstation
-            </h2>
-
-            <p className="text-sm text-zinc-400 font-normal">
-              Lead Product Designer · Multi-Asset Allocation, Interactive Telemetry & GIFT City
-            </p>
-          </div>
-
-          {/* Visual composition: Large high-resolution visual */}
-          <div className="my-2 w-full">
-            <div className="rounded-xl sm:rounded-2xl overflow-hidden border border-white/10 bg-[#161618] shadow-xl w-full">
-              <img
-                src={axisVisual}
-                alt="Axis AMC wealth management workstation and institutional investment experience"
-                className="w-full h-auto object-cover"
-                loading="lazy"
-              />
-            </div>
-          </div>
-
-          {/* Editorial Challenge / Action / Result */}
-          <div className="space-y-3.5 text-[15px] sm:text-base text-zinc-300 font-normal leading-relaxed">
-            <p>
-              <strong className="text-white font-semibold">Challenge: </strong>
-              High-net-worth and institutional investors needed to monitor complex multi-asset allocations, NAV benchmarks, and offshore funds without navigating cluttered legacy financial tables, obscuring performance attribution and delaying capital allocations.
-            </p>
-
-            <p>
-              <strong className="text-white font-semibold">Action: </strong>
-              Created a high-density, data-dense portfolio workstation featuring interactive asset allocation curves, real-time NAV tracking, historical scenario modeling, and streamlined GIFT City investor onboarding.
-            </p>
-
-            <p>
-              <strong className="text-white font-semibold">Result: </strong>
-              Transformed digital investment journeys for a ₹3.6L+ Cr QAAUM ecosystem, delivering +45% digital inflow growth and accelerating institutional onboarding by 3.2x.
-            </p>
-          </div>
-
-          {/* Editorial navigation trigger */}
-          <div className="pt-1">
-            <button
-              type="button"
-              onClick={() => handleOpenProject('axis-amc-wealth')}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-400 hover:text-emerald-300 transition-colors py-1 focus:outline-none focus:underline"
-              aria-label="View Axis AMC project details"
-            >
-              <span>View Project Details</span>
-              <span aria-hidden="true">→</span>
-            </button>
-          </div>
-        </article>
-
-        {/* =========================================================================
-            SOLUTION 05: Finovation Platform
+            SOLUTION 05: Crime Investigation Platform
         ========================================================================= */}
         <article id="solution-05" className="pt-20 sm:pt-28 pb-10 flex flex-col gap-6 sm:gap-7">
           {/* Header metadata */}
           <div className="space-y-2">
             <div className="text-xs uppercase tracking-[0.18em] text-zinc-400 font-medium font-label-caps">
-              MAY 2022 · ENTERPRISE LENDING & OPERATIONS
+              SEPTEMBER 2024 · BIG DATA & INTELLIGENCE
             </div>
 
             <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-bold text-white tracking-tight leading-tight">
-              Finovation Platform: Enterprise lending operations & automated underwriting
+              Crime Investigation Platform: Making complex intelligence easier to act on
             </h2>
 
             <p className="text-sm text-zinc-400 font-normal">
-              Product Systems Architect · Workflow Builders, Multi-Tier Approvals & Design Systems
+              Lead UX & Systems Designer · Law Enforcement Intelligence Console & Entity Graphs
             </p>
           </div>
 
-          {/* Visual composition: Large high-resolution visual */}
-          <div className="my-2 w-full">
+          {/* Visual composition: Grouped screenshots with rounded corners and consistent width */}
+          <div className="flex flex-col gap-3 sm:gap-4 my-2">
+            {/* Row 1: Side-by-side details (Entity link-analysis graph & evidence board) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+              <div className="rounded-xl overflow-hidden border border-white/10 bg-[#161618] shadow-lg aspect-[4/3]">
+                <img
+                  src={crimeComplexGraph}
+                  alt="Crime Investigation Platform entity relationship graph"
+                  className="w-full h-full object-cover object-center"
+                  loading="lazy"
+                />
+              </div>
+              <div className="rounded-xl overflow-hidden border border-white/10 bg-[#161618] shadow-lg aspect-[4/3]">
+                <img
+                  src={crimeEvidenceWall}
+                  alt="Crime Investigation Platform lead correlation and evidence board"
+                  className="w-full h-full object-cover object-center"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+
+            {/* Row 2: Full-width operations console */}
             <div className="rounded-xl sm:rounded-2xl overflow-hidden border border-white/10 bg-[#161618] shadow-xl w-full">
               <img
-                src={finovationVisual}
-                alt="Finovation enterprise lending operations and business management platform"
+                src={crimeVisual}
+                alt="Crime Investigation Platform primary geospatial intelligence operations console"
                 className="w-full h-auto object-cover"
                 loading="lazy"
               />
@@ -372,17 +386,17 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
           <div className="space-y-3.5 text-[15px] sm:text-base text-zinc-300 font-normal leading-relaxed">
             <p>
               <strong className="text-white font-semibold">Challenge: </strong>
-              Financial operations teams and loan underwriters navigated disjointed spreadsheets and legacy back-office tools, generating manual data entry errors and prolonged turnaround times on multi-million dollar facilities.
+              Law enforcement teams—including detectives, intelligence analysts, and patrol officers—struggled to correlate leads across fragmented cross-jurisdictional datasets. Navigating through disconnected tools for people, vehicles, locations, and incident timelines created significant cognitive drag and delayed time-critical field decisions.
             </p>
 
             <p>
               <strong className="text-white font-semibold">Action: </strong>
-              Architected a unified enterprise workstation featuring visual workflow builders, multi-tier approval matrixes, automated credit rule engines, and instant immutable compliance audit logging.
+              Architected a high-density, dark-mode geospatial intelligence console from the ground up. Introduced interactive entity relationship graphs, unified multi-parameter search, incident timeline reconstruction, and progressive disclosure to streamline complex investigative inquiries.
             </p>
 
             <p>
               <strong className="text-white font-semibold">Result: </strong>
-              Supported $28B+ in disbursements with 100% audit accuracy, cut loan underwriting cycle times by 54%, and established a reusable enterprise component library adopted across 18 teams.
+              Unified intelligence workflows across 2,100+ law enforcement agencies and 1B+ records, reduced incident pattern recognition time from hours to minutes, and drove ~$2.5M in enterprise commercial contracts.
             </p>
           </div>
 
@@ -390,11 +404,11 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
           <div className="pt-1">
             <button
               type="button"
-              onClick={() => handleOpenProject('finovation-platform')}
+              onClick={handleOpenCrime}
               className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-400 hover:text-emerald-300 transition-colors py-1 focus:outline-none focus:underline"
-              aria-label="View Finovation platform details"
+              aria-label="View full Crime Investigation Platform case study"
             >
-              <span>View Project Details</span>
+              <span>View Full Case Study</span>
               <span aria-hidden="true">→</span>
             </button>
           </div>
