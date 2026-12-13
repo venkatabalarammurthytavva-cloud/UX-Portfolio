@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import heroDesertSky from '../assets/images/hero_desert_daylight_sky_1797141863917.jpg';
 
 interface Star {
   id: number;
@@ -60,9 +61,34 @@ export const StarrySky: React.FC = () => {
 
   return (
     <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
-      {/* Deep Cosmos Radial Gradients */}
+      {/* Light Mode: Real Desert Daylight Sky Photograph */}
+      <div
+        className="absolute inset-0 dark:hidden"
+        style={{
+          background:
+            'linear-gradient(180deg, #dde7ef 0%, #edece8 55%, #f5efe7 85%, #fafafa 100%)',
+        }}
+      >
+        <img
+          src={heroDesertSky}
+          alt="Calm sunlit daytime desert sky fading from pale powder blue into warm horizon haze"
+          referrerPolicy="no-referrer"
+          className="w-full h-full object-cover object-center scale-[1.1] daylight-cloud-slow opacity-95"
+        />
+
+        {/* Subtle Bottom Horizon Blend into #FAFAFA Section Below */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-28"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(250, 250, 250, 0) 0%, rgba(250, 250, 250, 0.94) 100%)',
+          }}
+        />
+      </div>
+
+      {/* Deep Cosmos Radial Gradients (Dark Mode) */}
       <div 
-        className="absolute inset-0 opacity-40 mix-blend-screen"
+        className="hidden dark:block absolute inset-0 opacity-40 mix-blend-screen"
         style={{
           backgroundImage: `
             radial-gradient(ellipse at 20% 15%, rgba(16, 185, 129, 0.12) 0%, transparent 60%),
@@ -72,8 +98,8 @@ export const StarrySky: React.FC = () => {
         }}
       />
 
-      {/* Star Field Layer */}
-      <div className="absolute inset-0">
+      {/* Star Field Layer (Dark Mode) */}
+      <div className="hidden dark:block absolute inset-0">
         {stars.map((star) => (
           <div
             key={star.id}
@@ -109,10 +135,10 @@ export const StarrySky: React.FC = () => {
         ))}
       </div>
 
-      {/* Dynamic Shooting Stars / Meteor Streaks */}
-      <div className="shooting-star shooting-star-1" />
-      <div className="shooting-star shooting-star-2" />
-      <div className="shooting-star shooting-star-3" />
+      {/* Dynamic Shooting Stars / Meteor Streaks (Dark Mode) */}
+      <div className="hidden dark:block shooting-star shooting-star-1" />
+      <div className="hidden dark:block shooting-star shooting-star-2" />
+      <div className="hidden dark:block shooting-star shooting-star-3" />
     </div>
   );
 };

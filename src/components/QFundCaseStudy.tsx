@@ -111,15 +111,15 @@ export const QFundCaseStudy: React.FC<QFundCaseStudyProps> = ({
   ];
 
   return (
-    <article className="relative w-full bg-[#09090b] text-[#e4e4e7] min-h-screen selection:bg-amber-500/25 selection:text-amber-200">
+    <article className="relative w-full bg-white text-zinc-950 dark:bg-[#09090b] dark:text-[#e4e4e7] min-h-screen selection:bg-amber-500/25 selection:text-amber-900 dark:selection:text-amber-200">
       
       {/* Top Header Navigation */}
-      <header className="sticky top-20 z-30 w-full bg-[#09090b]/90 backdrop-blur-lg border-b border-white/10 px-6 sm:px-12 py-4">
+      <header className="sticky top-20 z-30 w-full bg-white/90 dark:bg-[#09090b]/90 backdrop-blur-lg border-b border-zinc-200 dark:border-white/10 px-6 sm:px-12 py-4">
         <div className="max-w-[1080px] mx-auto flex items-center justify-between">
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-zinc-400 hover:text-amber-300 transition-colors cursor-pointer group"
+            className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-zinc-800 hover:text-amber-800 dark:text-zinc-400 dark:hover:text-amber-300 transition-colors cursor-pointer group"
             aria-label="Return to Selected Work"
           >
             <span className="transition-transform group-hover:-translate-x-1">←</span>
@@ -127,8 +127,8 @@ export const QFundCaseStudy: React.FC<QFundCaseStudyProps> = ({
           </button>
 
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[11px] tracking-wider">
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 dark:bg-amber-500/10 dark:border-amber-500/30 dark:text-amber-300 text-[11px] tracking-wider">
+              <span className="w-1.5 h-1.5 rounded-full bg-amber-600 dark:bg-amber-400 animate-pulse" />
               FinTech · Lending · Enterprise SaaS
             </span>
           </div>
@@ -143,47 +143,47 @@ export const QFundCaseStudy: React.FC<QFundCaseStudyProps> = ({
         ========================================================================= */}
         <section id="hero-section" className="flex flex-col gap-10">
           <div className="space-y-6 max-w-[900px]">
-            <h1 className="text-3xl sm:text-5xl md:text-[56px] font-extrabold text-white tracking-tight leading-[1.12]">
+            <h1 className="text-3xl sm:text-5xl md:text-[56px] font-extrabold text-black dark:text-white tracking-tight leading-[1.12]">
               Q-Fund — Lending Platform Modernisation
             </h1>
 
-            <h2 className="text-xl sm:text-2xl md:text-3xl text-zinc-200 font-light leading-relaxed">
+            <h2 className="text-xl sm:text-2xl md:text-3xl text-zinc-900 dark:text-zinc-200 font-light leading-relaxed">
               Simplifying complex lending operations through a single workspace
             </h2>
           </div>
 
           {/* Project Metadata — Company, Role, Team, Read (Horizontal) */}
-          <div className="py-5 border-y border-white/10 max-w-[900px]">
+          <div className="py-5 border-y border-zinc-200 dark:border-white/10 max-w-[900px]">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-xs sm:text-sm">
               <div className="space-y-1">
-                <span className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                <span className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-400">
                   Company
                 </span>
-                <span className="block text-sm sm:text-base font-medium text-white leading-snug">
+                <span className="block text-sm sm:text-base font-medium text-black dark:text-white leading-snug">
                   Q-Fund · Virinchi
                 </span>
               </div>
               <div className="space-y-1">
-                <span className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                <span className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-400">
                   Role
                 </span>
-                <span className="block text-sm sm:text-base font-medium text-white leading-snug">
+                <span className="block text-sm sm:text-base font-medium text-black dark:text-white leading-snug">
                   UI/UX Designer
                 </span>
               </div>
               <div className="space-y-1">
-                <span className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                <span className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-400">
                   Team
                 </span>
-                <span className="block text-sm sm:text-base font-medium text-white leading-snug">
+                <span className="block text-sm sm:text-base font-medium text-black dark:text-white leading-snug">
                   Lending & Credit Operations · Designers, Business Analysts & Engineers
                 </span>
               </div>
               <div className="space-y-1">
-                <span className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                <span className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-400">
                   Read
                 </span>
-                <span className="block text-sm sm:text-base font-medium text-white leading-snug">
+                <span className="block text-sm sm:text-base font-medium text-black dark:text-white leading-snug">
                   9 min
                 </span>
               </div>
@@ -195,11 +195,11 @@ export const QFundCaseStudy: React.FC<QFundCaseStudyProps> = ({
             01. BACKGROUND
         ========================================================================= */}
         <section id="section-01-background" className="flex flex-col gap-6 max-w-[900px]">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black dark:text-white tracking-tight">
             01. Background — A lending platform ready for a revamp
           </h2>
 
-          <div className="space-y-5 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
+          <div className="space-y-5 text-base sm:text-lg text-zinc-900 dark:text-zinc-300 font-normal leading-relaxed">
             <p>
               Q-Fund is a lending management platform supporting multiple loan products and financial operations. After 15 years of evolution, its application had become difficult to navigate and operate, particularly for employees handling everyday activities at storefront locations.
             </p>
@@ -210,16 +210,16 @@ export const QFundCaseStudy: React.FC<QFundCaseStudyProps> = ({
             02. THE USERS AND THEIR CHALLENGES
         ========================================================================= */}
         <section id="section-02-users-challenges" className="flex flex-col gap-6 max-w-[900px]">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black dark:text-white tracking-tight">
             02. The users and their challenges
           </h2>
 
-          <div className="space-y-5 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
+          <div className="space-y-5 text-base sm:text-lg text-zinc-900 dark:text-zinc-300 font-normal leading-relaxed">
             <p>
               Storefront employees were struggling with an outdated interface, frequent errors and complicated navigation. Borrower onboarding and manager approvals took time, customers were left waiting, and employees found it difficult to manage customer calls alongside ongoing transactions.
             </p>
             <div className="pt-2">
-              <p className="text-lg sm:text-xl text-white font-medium leading-relaxed border-l-2 border-amber-400 pl-5">
+              <p className="text-lg sm:text-xl text-black dark:text-white font-medium leading-relaxed border-l-2 border-amber-500 dark:border-amber-400 pl-5">
                 <strong>The Q-Fund team recognised that these operational difficulties were putting customer experience and retention at risk.</strong>
               </p>
             </div>
@@ -244,11 +244,11 @@ export const QFundCaseStudy: React.FC<QFundCaseStudyProps> = ({
             03. IDEATION
         ========================================================================= */}
         <section id="section-03-ideation" className="flex flex-col gap-6 max-w-[900px]">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black dark:text-white tracking-tight">
             03. Ideation — One workspace, everything within reach
           </h2>
 
-          <div className="space-y-5 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
+          <div className="space-y-5 text-base sm:text-lg text-zinc-900 dark:text-zinc-300 font-normal leading-relaxed">
             <p>
               Stakeholders had one clear requirement: all major tasks and actions should be accessible from a single page.
             </p>
@@ -276,11 +276,11 @@ export const QFundCaseStudy: React.FC<QFundCaseStudyProps> = ({
             04. MY APPROACH
         ========================================================================= */}
         <section id="section-04-approach" className="flex flex-col gap-6 max-w-[900px]">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black dark:text-white tracking-tight">
             04. My approach — Understanding before designing
           </h2>
 
-          <div className="space-y-5 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
+          <div className="space-y-5 text-base sm:text-lg text-zinc-900 dark:text-zinc-300 font-normal leading-relaxed">
             <p>
               I reviewed the existing application screen by screen and spoke with Q-Fund stakeholders and storefront employees.
             </p>
@@ -289,20 +289,20 @@ export const QFundCaseStudy: React.FC<QFundCaseStudyProps> = ({
             </p>
             
             <div className="pt-2 space-y-3">
-              <p className="font-semibold text-white">
+              <p className="font-semibold text-black dark:text-white">
                 My design process:
               </p>
 
               {/* Design Process Flow Visual */}
-              <div className="p-6 rounded-2xl bg-[#111114] border border-white/10">
-                <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm font-semibold text-zinc-200">
+              <div className="p-6 rounded-2xl bg-zinc-50 border border-zinc-200 dark:bg-[#111114] dark:border-white/10">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm font-semibold text-zinc-950 dark:text-zinc-200">
                   {designProcessSteps.map((step, idx) => (
                     <React.Fragment key={step}>
-                      <span className="px-3.5 py-2 rounded-lg bg-white/5 border border-white/10 text-white font-medium">
+                      <span className="px-3.5 py-2 rounded-lg bg-white border border-zinc-200 text-zinc-950 dark:bg-white/5 dark:border-white/10 dark:text-white font-medium">
                         {step}
                       </span>
                       {idx < designProcessSteps.length - 1 && (
-                        <span className="text-amber-400 font-bold px-1" aria-hidden="true">
+                        <span className="text-amber-800 dark:text-amber-400 font-bold px-1" aria-hidden="true">
                           →
                         </span>
                       )}
@@ -319,10 +319,10 @@ export const QFundCaseStudy: React.FC<QFundCaseStudyProps> = ({
         ========================================================================= */}
         <section id="section-05-priorities" className="flex flex-col gap-8 max-w-[1080px]">
           <div className="space-y-4 max-w-[900px]">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black dark:text-white tracking-tight">
               05. Design priorities — Balancing business and user needs
             </h2>
-            <p className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
+            <p className="text-base sm:text-lg text-zinc-900 dark:text-zinc-300 font-normal leading-relaxed">
               I focused on four priorities:
             </p>
           </div>
@@ -331,13 +331,13 @@ export const QFundCaseStudy: React.FC<QFundCaseStudyProps> = ({
             {designPriorities.map((item) => (
               <div
                 key={item.title}
-                className="p-8 rounded-2xl bg-[#111114] border border-white/10 flex flex-col justify-between space-y-4 hover:border-amber-400/30 transition-colors"
+                className="p-8 rounded-2xl bg-zinc-50 border border-zinc-200 dark:bg-[#111114] dark:border-white/10 flex flex-col justify-between space-y-4 hover:border-amber-500/40 dark:hover:border-amber-400/30 transition-colors"
               >
                 <div className="space-y-3">
-                  <div className="text-xs uppercase tracking-widest text-amber-400 font-semibold">
+                  <div className="text-xs uppercase tracking-widest text-amber-900 dark:text-amber-400 font-semibold">
                     <h3><strong>{item.title}</strong></h3>
                   </div>
-                  <p className="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed">
+                  <p className="text-sm sm:text-base text-zinc-900 dark:text-zinc-300 font-normal leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
@@ -450,11 +450,11 @@ export const QFundCaseStudy: React.FC<QFundCaseStudyProps> = ({
         ========================================================================= */}
         <section id="section-06-solution" className="flex flex-col gap-10 max-w-[1080px]">
           <div className="space-y-6 max-w-[900px]">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black dark:text-white tracking-tight">
               06. The solution — A unified lending workspace
             </h2>
 
-            <p className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
+            <p className="text-base sm:text-lg text-zinc-900 dark:text-zinc-300 font-normal leading-relaxed">
               I introduced a single workspace with Quick Actions. Selecting an action opened its task in a popup modal, allowing employees to complete activities without leaving the main workspace.
             </p>
           </div>
@@ -527,7 +527,7 @@ export const QFundCaseStudy: React.FC<QFundCaseStudyProps> = ({
           </div>
 
           <div className="space-y-6 max-w-[900px]">
-            <p className="text-base sm:text-lg text-white font-semibold">
+            <p className="text-base sm:text-lg text-black dark:text-white font-semibold">
               The platform covered:
             </p>
 
@@ -535,12 +535,12 @@ export const QFundCaseStudy: React.FC<QFundCaseStudyProps> = ({
               {platformCoveredItems.map((item) => (
                 <div
                   key={item.label}
-                  className="p-6 rounded-xl bg-[#111114] border border-white/10 hover:border-amber-400/20 transition-colors space-y-2"
+                  className="p-6 rounded-xl bg-zinc-50 border border-zinc-200 dark:bg-[#111114] dark:border-white/10 hover:border-amber-500/30 dark:hover:border-amber-400/20 transition-colors space-y-2"
                 >
-                  <div className="text-sm sm:text-base font-bold text-white">
+                  <div className="text-sm sm:text-base font-bold text-black dark:text-white">
                     <strong>{item.label}:</strong>
                   </div>
-                  <p className="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed">
+                  <p className="text-sm sm:text-base text-zinc-900 dark:text-zinc-300 font-normal leading-relaxed">
                     {item.text}
                   </p>
                 </div>
@@ -548,7 +548,7 @@ export const QFundCaseStudy: React.FC<QFundCaseStudyProps> = ({
             </div>
 
             <div className="pt-4">
-              <p className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
+              <p className="text-base sm:text-lg text-zinc-900 dark:text-zinc-300 font-normal leading-relaxed">
                 I also created a new design system covering colour and typography tokens, buttons, forms, tables, modals, navigation, status indicators, alerts and notifications.
               </p>
             </div>
@@ -573,43 +573,43 @@ export const QFundCaseStudy: React.FC<QFundCaseStudyProps> = ({
             07. WHAT I LEARNED
         ========================================================================= */}
         <section id="section-07-learned" className="flex flex-col gap-6 max-w-[860px]">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black dark:text-white tracking-tight">
             07. What I learned
           </h2>
 
-          <div className="space-y-4 text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
+          <div className="space-y-4 text-base sm:text-lg text-zinc-900 dark:text-zinc-300 font-normal leading-relaxed">
             <p>
               Q-Fund taught me how to handle real-world challenges beyond interface design.
             </p>
             <ul className="space-y-3 pt-2">
               <li className="flex items-start gap-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 mt-2.5 flex-shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-600 dark:bg-amber-400 mt-2.5 flex-shrink-0" />
                 <span>
-                  <strong className="text-white font-semibold">Working under pressure:</strong> Managing tight deadlines and staying focused in a demanding environment.
+                  <strong className="text-black dark:text-white font-semibold">Working under pressure:</strong> Managing tight deadlines and staying focused in a demanding environment.
                 </span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 mt-2.5 flex-shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-600 dark:bg-amber-400 mt-2.5 flex-shrink-0" />
                 <span>
-                  <strong className="text-white font-semibold">Stakeholder communication:</strong> Understanding requirements, discussing expectations and incorporating feedback.
+                  <strong className="text-black dark:text-white font-semibold">Stakeholder communication:</strong> Understanding requirements, discussing expectations and incorporating feedback.
                 </span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 mt-2.5 flex-shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-600 dark:bg-amber-400 mt-2.5 flex-shrink-0" />
                 <span>
-                  <strong className="text-white font-semibold">Design judgement:</strong> Avoiding assumptions, staying aligned with actual requirements and contributing my own ideas when appropriate.
+                  <strong className="text-black dark:text-white font-semibold">Design judgement:</strong> Avoiding assumptions, staying aligned with actual requirements and contributing my own ideas when appropriate.
                 </span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 mt-2.5 flex-shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-600 dark:bg-amber-400 mt-2.5 flex-shrink-0" />
                 <span>
-                  <strong className="text-white font-semibold">Managing multiple projects:</strong> Balancing priorities and responsibilities across different projects.
+                  <strong className="text-black dark:text-white font-semibold">Managing multiple projects:</strong> Balancing priorities and responsibilities across different projects.
                 </span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 mt-2.5 flex-shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-600 dark:bg-amber-400 mt-2.5 flex-shrink-0" />
                 <span>
-                  <strong className="text-white font-semibold">Startup experience:</strong> Learning to adapt, take ownership and work efficiently with limited time and resources.
+                  <strong className="text-black dark:text-white font-semibold">Startup experience:</strong> Learning to adapt, take ownership and work efficiently with limited time and resources.
                 </span>
               </li>
             </ul>
@@ -621,11 +621,11 @@ export const QFundCaseStudy: React.FC<QFundCaseStudyProps> = ({
         ========================================================================= */}
         <section id="section-08-impact" className="flex flex-col gap-8 max-w-[1080px]">
           <div className="space-y-4 max-w-[900px]">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black dark:text-white tracking-tight">
               08. Impact — A platform operating at scale
             </h2>
 
-            <p className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
+            <p className="text-base sm:text-lg text-zinc-900 dark:text-zinc-300 font-normal leading-relaxed">
               Q-Fund's published track record highlights:
             </p>
           </div>
@@ -635,12 +635,12 @@ export const QFundCaseStudy: React.FC<QFundCaseStudyProps> = ({
             {scaleMetrics.map((metric) => (
               <div
                 key={metric.label}
-                className="p-6 rounded-2xl bg-[#111114] border border-white/10 text-center flex flex-col justify-center gap-1 shadow-lg hover:border-amber-400/30 transition-colors"
+                className="p-6 rounded-2xl bg-zinc-50 border border-zinc-200 dark:bg-[#111114] dark:border-white/10 text-center flex flex-col justify-center gap-1 shadow-sm dark:shadow-lg hover:border-amber-500/40 dark:hover:border-amber-400/30 transition-colors"
               >
-                <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-amber-400 tracking-tight">
+                <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-amber-800 dark:text-amber-400 tracking-tight">
                   {metric.value}
                 </div>
-                <div className="text-xs sm:text-sm font-medium text-zinc-400 capitalize">
+                <div className="text-xs sm:text-sm font-medium text-zinc-800 dark:text-zinc-400 capitalize">
                   {metric.label}
                 </div>
               </div>
@@ -648,18 +648,18 @@ export const QFundCaseStudy: React.FC<QFundCaseStudyProps> = ({
           </div>
 
           <div className="space-y-4 max-w-[900px] pt-2">
-            <p className="text-sm sm:text-base text-zinc-400 font-normal leading-relaxed border-l-2 border-white/15 pl-4">
+            <p className="text-sm sm:text-base text-zinc-800 dark:text-zinc-400 font-normal leading-relaxed border-l-2 border-zinc-400 dark:border-white/15 pl-4">
               The redesigned platform was implemented and launched. These figures represent Q-Fund's published platform-level scale, not independently measured outcomes attributable to my redesign.
             </p>
           </div>
         </section>
 
         {/* Footer Navigation */}
-        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div className="pt-8 border-t border-zinc-200 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6">
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-zinc-400 hover:text-white transition-colors cursor-pointer group"
+            className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-zinc-800 hover:text-black dark:text-zinc-400 dark:hover:text-white transition-colors cursor-pointer group"
           >
             <span className="transition-transform group-hover:-translate-x-1">←</span>
             <span>Return to Selected Work</span>
@@ -669,7 +669,7 @@ export const QFundCaseStudy: React.FC<QFundCaseStudyProps> = ({
             <button
               type="button"
               onClick={onNextCaseStudy}
-              className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-amber-400 hover:text-amber-300 font-semibold transition-colors cursor-pointer group"
+              className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-amber-800 hover:text-amber-950 dark:text-amber-400 dark:hover:text-amber-300 font-semibold transition-colors cursor-pointer group"
             >
               <span>Next Case Study</span>
               <span className="transition-transform group-hover:translate-x-1">→</span>
@@ -684,27 +684,27 @@ export const QFundCaseStudy: React.FC<QFundCaseStudyProps> = ({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/90 backdrop-blur-md animate-fadeIn"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 dark:bg-black/90 backdrop-blur-md animate-fadeIn"
           onClick={() => setSelectedImage(null)}
         >
           <div
-            className="relative max-w-4xl max-h-[92vh] bg-[#141417] border border-white/15 rounded-2xl overflow-hidden shadow-2xl flex flex-col"
+            className="relative max-w-4xl max-h-[92vh] bg-white dark:bg-[#141417] border border-zinc-200 dark:border-white/15 rounded-2xl overflow-hidden shadow-2xl flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-white/10 bg-[#1a1a1e]">
-              <span className="text-xs sm:text-sm font-medium text-zinc-200">
+            <div className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-[#1a1a1e]">
+              <span className="text-xs sm:text-sm font-medium text-zinc-950 dark:text-zinc-200">
                 {selectedImage.caption}
               </span>
               <button
                 type="button"
                 onClick={() => setSelectedImage(null)}
-                className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-zinc-800 hover:text-black hover:bg-black/5 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-white/10 transition-colors cursor-pointer"
                 aria-label="Close image preview"
               >
                 <span className="material-symbols-outlined text-lg">close</span>
               </button>
             </div>
-            <div className="p-3 sm:p-5 overflow-auto max-h-[calc(92vh-60px)] flex items-center justify-center bg-black/70">
+            <div className="p-3 sm:p-5 overflow-auto max-h-[calc(92vh-60px)] flex items-center justify-center bg-zinc-100 dark:bg-black/70">
               <img
                 src={selectedImage.src}
                 alt={selectedImage.caption}

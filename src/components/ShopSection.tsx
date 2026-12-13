@@ -42,42 +42,42 @@ export const ShopSection: React.FC = () => {
   };
 
   return (
-    <div className="relative w-full max-w-[1280px] mx-auto px-6 py-12 space-y-12 animate-fadeIn text-[#e5e2e1]">
+    <div className="relative w-full max-w-[1280px] mx-auto px-6 py-12 space-y-12 animate-fadeIn text-zinc-950 dark:text-[#e5e2e1]">
       {/* Unified Architect Dot / Line Grid Background */}
       <div className="absolute inset-0 z-0 pointer-events-none grid-bg opacity-70" aria-hidden="true" />
 
       {/* Structural Vertical Grid Guidelines (Architect Enterprise style) */}
       <div className="absolute inset-0 pointer-events-none z-0 hidden lg:block" aria-hidden="true">
-        <div className="absolute top-0 bottom-0 left-[25%] w-[1px] bg-[#27272A]/40" />
-        <div className="absolute top-0 bottom-0 left-[50%] w-[1px] bg-[#27272A]/40" />
-        <div className="absolute top-0 bottom-0 left-[75%] w-[1px] bg-[#27272A]/40" />
+        <div className="absolute top-0 bottom-0 left-[25%] w-[1px] bg-zinc-200/70 dark:bg-[#27272A]/40" />
+        <div className="absolute top-0 bottom-0 left-[50%] w-[1px] bg-zinc-200/70 dark:bg-[#27272A]/40" />
+        <div className="absolute top-0 bottom-0 left-[75%] w-[1px] bg-zinc-200/70 dark:bg-[#27272A]/40" />
       </div>
 
       {/* Top Banner */}
-      <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-[#27272A] pb-8">
+      <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-zinc-200 dark:border-[#27272A] pb-8">
         <div>
           <div className="flex items-center gap-2 mb-2">
-            <span className="material-symbols-outlined text-emerald-400 text-sm" aria-hidden="true">shopping_bag</span>
-            <span className="font-label-caps text-xs uppercase tracking-widest text-emerald-400">
+            <span className="material-symbols-outlined text-emerald-800 dark:text-emerald-400 text-sm" aria-hidden="true">shopping_bag</span>
+            <span className="font-label-caps text-xs uppercase tracking-widest text-emerald-800 dark:text-emerald-400">
               Systems Store
             </span>
           </div>
-          <h2 className="font-display text-4xl sm:text-5xl font-bold text-white tracking-tight">
+          <h2 className="font-display text-4xl sm:text-5xl font-bold text-black dark:text-white tracking-tight">
             Design Templates & Token Kits
           </h2>
-          <p className="font-body-md text-base text-zinc-300 max-w-2xl mt-2">
+          <p className="font-body-md text-base text-zinc-800 dark:text-zinc-300 max-w-2xl mt-2">
             Battle-tested Figma variables, enterprise UI kits, and automated token repositories crafted by Balaram.
           </p>
         </div>
       </div>
 
       {/* Grid of Shop Items */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8" role="region" aria-label="Available design kits">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 relative z-10" role="region" aria-label="Available design kits">
         {SHOP_ITEMS.map((item) => (
           <article
             key={item.id}
             aria-labelledby={`shop-title-${item.id}`}
-            className="bg-[#1A1A1C] border border-[#27272A] rounded-2xl overflow-hidden hover:border-white/30 transition-all flex flex-col justify-between group"
+            className="bg-white border border-zinc-200 hover:border-zinc-300 dark:bg-[#1A1A1C] dark:border-[#27272A] dark:hover:border-white/30 rounded-2xl overflow-hidden transition-all flex flex-col justify-between group shadow-xs"
           >
             <div className="relative h-56 w-full overflow-hidden">
               <img
@@ -91,7 +91,7 @@ export const ShopSection: React.FC = () => {
                 </span>
               </div>
               <div className="absolute top-4 right-4">
-                <span className="px-3 py-1 bg-white text-black font-label-caps text-xs font-bold rounded-full">
+                <span className="px-3 py-1 bg-white text-black font-label-caps text-xs font-bold rounded-full shadow-sm">
                   {item.price}
                 </span>
               </div>
@@ -99,8 +99,8 @@ export const ShopSection: React.FC = () => {
 
             <div className="p-6 space-y-4 flex-grow flex flex-col justify-between">
               <div>
-                <div className="flex items-center gap-3 text-xs font-label-caps text-zinc-300 mb-2">
-                  <span className="flex items-center gap-1 text-yellow-400" aria-label={`Rated ${item.rating} out of 5 stars`}>
+                <div className="flex items-center gap-3 text-xs font-label-caps text-zinc-800 dark:text-zinc-300 mb-2">
+                  <span className="flex items-center gap-1 text-amber-800 dark:text-yellow-400" aria-label={`Rated ${item.rating} out of 5 stars`}>
                     <span className="material-symbols-outlined text-sm fill-current" aria-hidden="true">star</span>
                     {item.rating}
                   </span>
@@ -108,18 +108,18 @@ export const ShopSection: React.FC = () => {
                   <span>{item.downloads} downloads</span>
                 </div>
 
-                <h3 id={`shop-title-${item.id}`} className="font-display text-2xl font-bold text-white group-hover:text-emerald-300 transition-colors">
+                <h3 id={`shop-title-${item.id}`} className="font-display text-2xl font-bold text-zinc-950 dark:text-white group-hover:text-emerald-800 dark:group-hover:text-emerald-300 transition-colors">
                   {item.title}
                 </h3>
-                <p className="text-sm text-zinc-200 mt-2 leading-relaxed">
+                <p className="text-sm text-zinc-800 dark:text-zinc-200 mt-2 leading-relaxed">
                   {item.description}
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-[#27272A] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+              <div className="pt-4 border-t border-zinc-200 dark:border-[#27272A] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div className="flex flex-wrap gap-1.5">
                   {item.tags.map((tag, idx) => (
-                    <span key={idx} className="px-2.5 py-0.5 bg-[#0D0D0E] rounded text-[10px] font-label-caps text-zinc-300">
+                    <span key={idx} className="px-2.5 py-0.5 bg-zinc-100 border border-zinc-200 text-zinc-900 dark:bg-[#0D0D0E] dark:border-transparent dark:text-zinc-300 rounded text-[10px] font-label-caps">
                       {tag}
                     </span>
                   ))}
@@ -129,7 +129,7 @@ export const ShopSection: React.FC = () => {
                   type="button"
                   onClick={() => handleCheckout(item)}
                   aria-label={`Get License for ${item.title} - ${item.price}`}
-                  className="w-full sm:w-auto px-6 py-2.5 bg-white text-black font-label-caps text-xs uppercase tracking-widest font-bold rounded-xl hover:bg-emerald-400 transition-all flex items-center justify-center gap-1.5 shadow focus:ring-2 focus:ring-emerald-400"
+                  className="w-full sm:w-auto px-6 py-2.5 bg-zinc-950 text-white hover:bg-emerald-700 dark:bg-white dark:text-black dark:hover:bg-emerald-400 font-label-caps text-xs uppercase tracking-widest font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 shadow focus:ring-2 focus:ring-emerald-400 cursor-pointer"
                 >
                   <span>Get License</span>
                   <span className="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
@@ -149,15 +149,15 @@ export const ShopSection: React.FC = () => {
           onClick={(e) => {
             if (e.target === e.currentTarget) setSelectedItem(null);
           }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 dark:bg-black/85 backdrop-blur-md"
         >
-          <div className="bg-[#1A1A1C] border border-[#27272A] rounded-2xl max-w-lg w-full p-8 space-y-6 relative text-white">
+          <div className="bg-white border border-zinc-200 text-zinc-950 dark:bg-[#1A1A1C] dark:border-[#27272A] dark:text-white rounded-2xl max-w-lg w-full p-8 space-y-6 relative shadow-2xl">
             <button
               ref={modalCloseBtnRef}
               type="button"
               onClick={() => setSelectedItem(null)}
               aria-label="Close product dialog"
-              className="absolute top-4 right-4 text-zinc-300 hover:text-white p-2 rounded-full focus:ring-2 focus:ring-emerald-400"
+              className="absolute top-4 right-4 text-zinc-700 hover:text-black dark:text-zinc-300 dark:hover:text-white p-2 rounded-full focus:ring-2 focus:ring-emerald-400"
             >
               <span className="material-symbols-outlined text-xl" aria-hidden="true">close</span>
             </button>
@@ -165,25 +165,25 @@ export const ShopSection: React.FC = () => {
             <div className="flex items-center gap-4">
               <img src={selectedItem.image} alt="" aria-hidden="true" className="w-20 h-20 rounded-xl object-cover" />
               <div>
-                <span className="font-label-caps text-[10px] text-emerald-400 uppercase">{selectedItem.category}</span>
+                <span className="font-label-caps text-[10px] text-emerald-800 dark:text-emerald-400 uppercase">{selectedItem.category}</span>
                 <h3 id="shop-modal-title" className="font-display text-xl font-bold">{selectedItem.title}</h3>
-                <div className="font-display text-2xl font-bold text-emerald-400 mt-1">{selectedItem.price}</div>
+                <div className="font-display text-2xl font-bold text-emerald-800 dark:text-emerald-400 mt-1">{selectedItem.price}</div>
               </div>
             </div>
 
-            <p className="text-sm text-zinc-200">{selectedItem.description}</p>
+            <p className="text-sm text-zinc-800 dark:text-zinc-200">{selectedItem.description}</p>
 
             {downloadSuccess ? (
-              <div className="p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-center space-y-2" aria-live="polite">
-                <span className="material-symbols-outlined text-3xl text-emerald-400" aria-hidden="true">check_circle</span>
-                <div className="font-display font-bold text-emerald-400">Download Triggered!</div>
-                <div className="text-xs text-zinc-300">Your resource package is downloading. Check your browser downloads folder.</div>
+              <div className="p-4 bg-emerald-50 border border-emerald-200 dark:bg-emerald-500/10 dark:border-emerald-500/30 rounded-xl text-center space-y-2" aria-live="polite">
+                <span className="material-symbols-outlined text-3xl text-emerald-700 dark:text-emerald-400" aria-hidden="true">check_circle</span>
+                <div className="font-display font-bold text-emerald-800 dark:text-emerald-400">Download Triggered!</div>
+                <div className="text-xs text-zinc-800 dark:text-zinc-300">Your resource package is downloading. Check your browser downloads folder.</div>
               </div>
             ) : (
               <button
                 type="button"
                 onClick={confirmDownload}
-                className="w-full py-3 bg-emerald-500 text-black font-label-caps text-xs uppercase tracking-widest font-bold rounded-xl hover:bg-emerald-400 transition-all flex items-center justify-center gap-2 focus:ring-2 focus:ring-emerald-400"
+                className="w-full py-3 bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-500 dark:text-black dark:hover:bg-emerald-400 font-label-caps text-xs uppercase tracking-widest font-bold rounded-xl transition-all flex items-center justify-center gap-2 focus:ring-2 focus:ring-emerald-400 cursor-pointer"
               >
                 <span className="material-symbols-outlined text-base" aria-hidden="true">download</span>
                 Download Resource File

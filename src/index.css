@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* Smooth Scrolling & Momentum Engine */
 html {
@@ -39,13 +40,24 @@ html.lenis body {
   }
 
   body {
+    background-color: #FAFAFA;
+    color: #09090B;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  html.dark body {
     background-color: #0D0D0E;
     color: #e5e2e1;
-    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
   }
 
   /* Accessible Focus-Visible Indicator (WCAG 2.4.7 / 2.4.11) */
   :focus-visible {
+    outline: 2px solid #059669;
+    outline-offset: 2px;
+  }
+
+  html.dark :focus-visible {
     outline: 2px solid #34d399;
     outline-offset: 2px;
   }
@@ -79,12 +91,26 @@ html.lenis body {
 /* Architect Grid Background - Unified across all pages */
 .grid-bg {
   background-image: 
+    linear-gradient(to right, rgba(24, 24, 27, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 24, 27, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+html.dark .grid-bg {
+  background-image: 
     linear-gradient(to right, rgba(39, 39, 42, 0.45) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(39, 39, 42, 0.45) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
 .grid-bg-subtle {
+  background-image: 
+    linear-gradient(to right, rgba(24, 24, 27, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 24, 27, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+html.dark .grid-bg-subtle {
   background-image: 
     linear-gradient(to right, rgba(39, 39, 42, 0.25) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(39, 39, 42, 0.25) 1px, transparent 1px);
@@ -93,11 +119,16 @@ html.lenis body {
 
 /* Bento Card Styling */
 .bento-card {
-  background-color: #1A1A1C;
-  border: 1px solid #27272A;
+  background-color: #FFFFFF;
+  border: 1px solid #E4E4E7;
   position: relative;
   overflow: hidden;
   transition: all 0.3s ease;
+}
+
+html.dark .bento-card {
+  background-color: #1A1A1C;
+  border: 1px solid #27272A;
 }
 
 .bento-card::before {
@@ -107,9 +138,13 @@ html.lenis body {
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, #3F3F46, transparent);
+  background: linear-gradient(90deg, transparent, #D4D4D8, transparent);
   opacity: 0;
   transition: opacity 0.3s ease;
+}
+
+html.dark .bento-card::before {
+  background: linear-gradient(90deg, transparent, #3F3F46, transparent);
 }
 
 .bento-card:hover::before {
@@ -117,12 +152,21 @@ html.lenis body {
 }
 
 .bento-card:hover {
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.08);
+}
+
+html.dark .bento-card:hover {
   box-shadow: inset 0 0 20px rgba(26,26,28,0.5);
 }
 
 .glass-overlay {
-  background: rgba(26, 26, 28, 0.8);
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(12px);
+  border: 1px solid #E4E4E7;
+}
+
+html.dark .glass-overlay {
+  background: rgba(26, 26, 28, 0.8);
   border: 1px solid #27272A;
 }
 
@@ -223,6 +267,57 @@ html.lenis body {
   animation-delay: 10s;
 }
 
+/* Daylight Sky Animations */
+@keyframes cloudDriftSlow {
+  0% {
+    transform: translate3d(-4%, 0, 0);
+  }
+  50% {
+    transform: translate3d(4%, -4px, 0);
+  }
+  100% {
+    transform: translate3d(-4%, 0, 0);
+  }
+}
+
+@keyframes cloudDriftMedium {
+  0% {
+    transform: translate3d(5%, 0, 0);
+  }
+  50% {
+    transform: translate3d(-5%, 5px, 0);
+  }
+  100% {
+    transform: translate3d(5%, 0, 0);
+  }
+}
+
+@keyframes sunBreathe {
+  0%, 100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.daylight-cloud-slow {
+  animation: cloudDriftSlow 32s ease-in-out infinite;
+  will-change: transform;
+}
+
+.daylight-cloud-medium {
+  animation: cloudDriftMedium 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+.daylight-sun-glow {
+  animation: sunBreathe 10s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
@@ -230,14 +325,26 @@ html.lenis body {
 }
 
 ::-webkit-scrollbar-track {
+  background: #F4F4F5;
+}
+
+html.dark ::-webkit-scrollbar-track {
   background: #0D0D0E;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #27272A;
+  background: #D4D4D8;
   border-radius: 4px;
 }
 
+html.dark ::-webkit-scrollbar-thumb {
+  background: #27272A;
+}
+
 ::-webkit-scrollbar-thumb:hover {
+  background: #A1A1AA;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
   background: #3F3F46;
 }

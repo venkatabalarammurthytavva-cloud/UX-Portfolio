@@ -10,7 +10,7 @@ export const CaseStudyCard: React.FC<CaseStudyCardProps> = ({ caseStudy, onSelec
   return (
     <article 
       aria-labelledby={`card-title-${caseStudy.id}`}
-      className="bento-card group relative w-full rounded-xl overflow-hidden flex flex-col justify-between p-8 md:p-12 min-h-[580px] bg-cover bg-center border border-[#27272A] transition-all duration-300 hover:border-white/40"
+      className="bento-card group relative w-full rounded-xl overflow-hidden flex flex-col justify-between p-8 md:p-12 min-h-[580px] bg-cover bg-center border border-zinc-200 dark:border-[#27272A] transition-all duration-300 hover:border-zinc-400 dark:hover:border-white/40"
       style={{ backgroundImage: `url("${caseStudy.bgImage}")` }}
     >
       {/* Dark Blur Overlay */}

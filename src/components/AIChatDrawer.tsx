@@ -114,22 +114,22 @@ export const AIChatDrawer: React.FC<AIChatDrawerProps> = ({ isOpen, onClose }) =
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-sm animate-fadeIn"
+      className="fixed inset-0 z-50 flex justify-end bg-black/50 dark:bg-black/70 backdrop-blur-sm animate-fadeIn"
     >
-      <div data-lenis-prevent className="w-full max-w-md bg-[#141313] border-l border-[#27272A] h-full flex flex-col shadow-2xl text-[#e5e2e1]">
+      <div data-lenis-prevent className="w-full max-w-md bg-white dark:bg-[#141313] border-l border-zinc-200 dark:border-[#27272A] h-full flex flex-col shadow-2xl text-zinc-950 dark:text-[#e5e2e1]">
         {/* Top Header */}
-        <div className="p-4 sm:p-6 border-b border-[#27272A] bg-[#1A1A1C] flex justify-between items-center">
+        <div className="p-4 sm:p-6 border-b border-zinc-200 dark:border-[#27272A] bg-zinc-50 dark:bg-[#1A1A1C] flex justify-between items-center">
           <div className="flex items-center gap-3">
             <div className="relative">
-              <img src={PROFILE_IMAGE} alt="" aria-hidden="true" className="w-9 h-9 rounded-full object-cover border border-emerald-400" />
-              <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border border-[#1A1A1C]" aria-hidden="true"></span>
+              <img src={PROFILE_IMAGE} alt="" aria-hidden="true" className="w-9 h-9 rounded-full object-cover border border-emerald-700 dark:border-emerald-400" />
+              <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-600 dark:bg-emerald-400 border border-white dark:border-[#1A1A1C]" aria-hidden="true"></span>
             </div>
             <div>
-              <h3 id="chat-drawer-title" className="font-display font-bold text-sm text-white flex items-center gap-1">
+              <h3 id="chat-drawer-title" className="font-display font-bold text-sm text-black dark:text-white flex items-center gap-1">
                 Balaram's AI Twin
-                <span className="material-symbols-outlined text-emerald-400 text-sm" aria-hidden="true">verified</span>
+                <span className="material-symbols-outlined text-emerald-700 dark:text-emerald-400 text-sm" aria-hidden="true">verified</span>
               </h3>
-              <p className="font-label-caps text-[10px] text-emerald-400 uppercase">Powered by Gemini 2.5 Flash</p>
+              <p className="font-label-caps text-[10px] text-emerald-800 dark:text-emerald-400 uppercase">Powered by Gemini 2.5 Flash</p>
             </div>
           </div>
 
@@ -138,7 +138,7 @@ export const AIChatDrawer: React.FC<AIChatDrawerProps> = ({ isOpen, onClose }) =
             type="button"
             onClick={onClose} 
             aria-label="Close AI Chat Drawer"
-            className="text-zinc-300 hover:text-white p-2 rounded-full focus:ring-2 focus:ring-emerald-400"
+            className="text-zinc-800 hover:text-black dark:text-zinc-300 dark:hover:text-white p-2 rounded-full focus:ring-2 focus:ring-emerald-400"
           >
             <span className="material-symbols-outlined text-xl" aria-hidden="true">close</span>
           </button>
@@ -154,20 +154,20 @@ export const AIChatDrawer: React.FC<AIChatDrawerProps> = ({ isOpen, onClose }) =
               <div
                 className={`max-w-[85%] p-3.5 rounded-2xl text-sm leading-relaxed ${
                   msg.sender === 'user'
-                    ? 'bg-emerald-500 text-black font-medium rounded-tr-none'
-                    : 'bg-[#1A1A1C] border border-[#27272A] text-white rounded-tl-none'
+                    ? 'bg-emerald-700 text-white dark:bg-emerald-500 dark:text-black font-medium rounded-tr-none'
+                    : 'bg-zinc-100 border border-zinc-200 text-zinc-950 dark:bg-[#1A1A1C] dark:border-[#27272A] dark:text-white rounded-tl-none'
                 }`}
               >
                 {msg.text}
               </div>
-              <span className="font-label-caps text-[9px] text-zinc-300 mt-1 px-1">
+              <span className="font-label-caps text-[9px] text-zinc-700 dark:text-zinc-300 mt-1 px-1">
                 {msg.timestamp}
               </span>
             </div>
           ))}
 
           {isLoading && (
-            <div className="flex items-center gap-2 p-3 bg-[#1A1A1C] border border-[#27272A] rounded-2xl w-fit text-xs text-emerald-400 font-label-caps" aria-live="polite">
+            <div className="flex items-center gap-2 p-3 bg-zinc-100 border border-zinc-200 text-emerald-800 dark:bg-[#1A1A1C] dark:border-[#27272A] dark:text-emerald-400 rounded-2xl w-fit text-xs font-label-caps" aria-live="polite">
               <span className="material-symbols-outlined text-sm animate-spin" aria-hidden="true">auto_awesome</span>
               <span>Thinking...</span>
             </div>
@@ -177,15 +177,15 @@ export const AIChatDrawer: React.FC<AIChatDrawerProps> = ({ isOpen, onClose }) =
         </div>
 
         {/* Suggested Prompts */}
-        <div className="px-4 py-2 border-t border-[#27272A] bg-[#0D0D0E]">
-          <div className="text-[10px] font-label-caps text-zinc-400 uppercase mb-1.5">Suggested Questions:</div>
+        <div className="px-4 py-2 border-t border-zinc-200 bg-zinc-50 dark:border-[#27272A] dark:bg-[#0D0D0E]">
+          <div className="text-[10px] font-label-caps text-zinc-800 dark:text-zinc-400 uppercase mb-1.5">Suggested Questions:</div>
           <div className="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar">
             {suggestedPrompts.map((p, idx) => (
               <button
                 key={idx}
                 type="button"
                 onClick={() => sendMessage(p)}
-                className="whitespace-nowrap px-2.5 py-1 bg-[#1A1A1C] hover:bg-[#27272A] border border-[#27272A] rounded-full text-[10px] font-label-caps text-emerald-300 transition-colors focus:ring-1 focus:ring-emerald-400"
+                className="whitespace-nowrap px-2.5 py-1 bg-white hover:bg-zinc-100 border border-zinc-200 text-emerald-800 dark:bg-[#1A1A1C] dark:hover:bg-[#27272A] dark:border-[#27272A] dark:text-emerald-300 rounded-full text-[10px] font-label-caps transition-colors focus:ring-1 focus:ring-emerald-400"
               >
                 {p}
               </button>
@@ -194,7 +194,7 @@ export const AIChatDrawer: React.FC<AIChatDrawerProps> = ({ isOpen, onClose }) =
         </div>
 
         {/* Input Bar */}
-        <div className="p-4 border-t border-[#27272A] bg-[#1A1A1C]">
+        <div className="p-4 border-t border-zinc-200 bg-zinc-50 dark:border-[#27272A] dark:bg-[#1A1A1C]">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -211,13 +211,13 @@ export const AIChatDrawer: React.FC<AIChatDrawerProps> = ({ isOpen, onClose }) =
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
               placeholder="Ask Balaram's AI Twin..."
-              className="flex-1 px-4 py-2.5 bg-[#0D0D0E] border border-[#3F3F46] rounded-xl text-xs text-white placeholder-zinc-400 focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400"
+              className="flex-1 px-4 py-2.5 bg-white border border-zinc-300 text-zinc-950 placeholder-zinc-600 dark:bg-[#0D0D0E] dark:border-[#3F3F46] dark:text-white dark:placeholder-zinc-400 rounded-xl text-xs focus:outline-none focus:border-emerald-600 dark:focus:border-emerald-400 focus:ring-1 focus:ring-emerald-600 dark:focus:ring-emerald-400"
             />
             <button
               type="submit"
               disabled={isLoading || !inputText.trim()}
               aria-label="Send message"
-              className="p-2.5 bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-black rounded-xl transition-all focus:ring-2 focus:ring-emerald-400"
+              className="p-2.5 bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-black disabled:opacity-50 rounded-xl transition-all focus:ring-2 focus:ring-emerald-400"
             >
               <span className="material-symbols-outlined text-lg" aria-hidden="true">send</span>
             </button>

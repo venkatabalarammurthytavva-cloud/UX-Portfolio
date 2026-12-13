@@ -269,7 +269,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: "Big Data & Analytics",
     indexNumber: "05 / 05",
     team: "Intelligence UX",
-    bgImage: crimeVisual,
+    bgImage: "/assets/aistudio/pexels-cottonbro-8369512_be3cd0a3.jpg",
     isLocked: false,
     metrics: [
       { label: "Records Ingested", value: "1B+" },

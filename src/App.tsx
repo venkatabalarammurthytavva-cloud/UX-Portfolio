@@ -274,7 +274,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0D0D0E] text-[#e5e2e1] selection:bg-emerald-500/30 selection:text-emerald-300">
+    <div className="min-h-screen flex flex-col bg-[#FAFAFA] text-zinc-950 dark:bg-[#0D0D0E] dark:text-[#e5e2e1] transition-colors duration-300 selection:bg-emerald-500/25 selection:text-emerald-950 dark:selection:bg-emerald-500/30 dark:selection:text-emerald-300">
       {/* Skip to Main Content Link (WCAG 2.4.1) */}
       <a
         href="#main-content"

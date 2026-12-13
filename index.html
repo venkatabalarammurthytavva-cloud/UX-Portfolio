@@ -20,8 +20,26 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          var isDark = saved ? saved === 'dark' : true;
+          var root = document.documentElement;
+          if (isDark) {
+            root.classList.add('dark');
+            root.style.colorScheme = 'dark';
+          } else {
+            root.classList.remove('dark');
+            root.style.colorScheme = 'light';
+          }
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', isDark ? '#0D0D0E' : '#FAFAFA');
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-[#0D0D0E] text-[#e5e2e1] antialiased min-h-screen selection:bg-emerald-500/30 selection:text-emerald-300">
+  <body class="bg-[#FAFAFA] text-zinc-950 dark:bg-[#0D0D0E] dark:text-[#e5e2e1] antialiased min-h-screen transition-colors duration-300 selection:bg-emerald-500/25 selection:text-emerald-950 dark:selection:bg-emerald-500/30 dark:selection:text-emerald-300">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
