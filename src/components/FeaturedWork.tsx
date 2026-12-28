@@ -295,7 +295,13 @@ export const FeaturedWork: React.FC<FeaturedWorkProps> = ({ onSelectCaseStudy })
                   <div className="flex-1 min-w-0">
                     {/* Row 1: Logo + Company Name · Read Time */}
                     <div className="flex items-center gap-2 text-xs sm:text-[13px] md:text-[14px] text-zinc-800 dark:text-zinc-400 font-normal">
-                      <LogoComponent className="w-4 h-4 sm:w-4.5 sm:h-4.5 rounded-full flex-shrink-0" />
+                      <LogoComponent
+                        className={
+                          project.id === 'q-fund-lending' || project.id === 'ted-ai-platform'
+                            ? 'h-5 sm:h-5.5 w-auto rounded-[4px] flex-shrink-0'
+                            : 'w-4 h-4 sm:w-4.5 sm:h-4.5 rounded-full flex-shrink-0'
+                        }
+                      />
                       <span className="font-medium text-zinc-950 dark:text-zinc-200">{company}</span>
                       <span className="text-zinc-700 dark:text-zinc-500 font-bold" aria-hidden="true">·</span>
                       <span className="text-zinc-800 dark:text-zinc-400">{readTime}</span>

@@ -1,9 +1,7 @@
-import React, { useState, useEffect } from 'react';
-import { ArrowLeft, ArrowRight, X } from 'lucide-react';
-import axisVisual from '../assets/images/axis_amc_wealth_1788106472766.jpg';
+import React, { useEffect } from 'react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { AxisAMCLogo } from './BrandLogos';
 import {
-  ArtifactPlaceholder,
   AxisEcosystemDiagram,
   AxisOwnershipVisual,
   AxisInvestorJourneyDiagram,
@@ -94,25 +92,10 @@ export const AxisAMCCaseStudy: React.FC<AxisAMCCaseStudyProps> = ({
   onBack,
   onNextCaseStudy,
 }) => {
-  const [selectedImage, setSelectedImage] = useState<{ src: string; caption: string } | null>(null);
-
   // Scroll to top on mount
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, []);
-
-  // Close lightbox on Escape key
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setSelectedImage(null);
-      }
-    };
-    if (selectedImage) {
-      window.addEventListener('keydown', handleKeyDown);
-    }
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedImage]);
 
   return (
     <article className="relative w-full bg-white text-zinc-950 dark:bg-[#09090b] dark:text-[#e4e4e7] min-h-screen selection:bg-rose-500/25 selection:text-rose-900 dark:selection:text-rose-200">
@@ -195,26 +178,6 @@ export const AxisAMCCaseStudy: React.FC<AxisAMCCaseStudyProps> = ({
               </div>
             </div>
           </div>
-
-          {/* Supplied Visual Asset matching master reference */}
-          <figure className="w-full max-w-[1080px] space-y-2.5">
-            <img
-              src={axisVisual}
-              alt="Axis AMC Digital Investment Ecosystem showcase visual"
-              referrerPolicy="no-referrer"
-              className="w-full h-auto object-contain max-h-[640px] rounded-2xl cursor-pointer hover:opacity-95 transition-opacity"
-              onClick={() =>
-                setSelectedImage({
-                  src: axisVisual,
-                  caption: 'Axis AMC — Illustrative digital ecosystem showcase (selected live screens remain under NDA)',
-                })
-              }
-            />
-            <figcaption className="text-xs text-zinc-700 dark:text-zinc-400 flex flex-col sm:flex-row sm:items-center justify-between gap-1 px-1">
-              <span>Axis AMC — Digital investment experience showcase</span>
-              <span>Illustrative concept visual · Selected screens remain under NDA</span>
-            </figcaption>
-          </figure>
         </section>
 
         {/* =========================================================================
@@ -338,19 +301,6 @@ export const AxisAMCCaseStudy: React.FC<AxisAMCCaseStudyProps> = ({
           </div>
 
           <AxisInvestorJourneyDiagram />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-            <ArtifactPlaceholder
-              label="Journey Map"
-              title="KYC, Onboarding & Folio Creation Flow"
-              description="Reserved for approved journey maps showing investor paths, branching requirements and friction points."
-            />
-            <ArtifactPlaceholder
-              label="Wireframes & Screens"
-              title="Web & Mobile Onboarding Comparison"
-              description="Reserved for selected approved wireframes and final responsive product screens once released from NDA."
-            />
-          </div>
         </section>
 
         {/* =========================================================================
@@ -381,19 +331,6 @@ export const AxisAMCCaseStudy: React.FC<AxisAMCCaseStudyProps> = ({
                 </p>
               </div>
             ))}
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-            <ArtifactPlaceholder
-              label="Foundations & Components"
-              title="Typography, Colour Tokens & Core UI Components"
-              description="Reserved for approved Axis AMC foundation sheets and reusable component states."
-            />
-            <ArtifactPlaceholder
-              label="Selected Interfaces"
-              title="Consistent Patterns Across Product Experiences"
-              description="Reserved for approved cross-product interface examples demonstrating shared design language."
-            />
           </div>
         </section>
 
@@ -499,42 +436,6 @@ export const AxisAMCCaseStudy: React.FC<AxisAMCCaseStudyProps> = ({
           )}
         </div>
       </div>
-
-      {/* Lightbox Modal — exact master reference (matches Q-Fund & BOB) */}
-      {selectedImage && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 dark:bg-black/90 backdrop-blur-md animate-fadeIn"
-          onClick={() => setSelectedImage(null)}
-        >
-          <div
-            className="relative max-w-4xl max-h-[92vh] bg-white dark:bg-[#141417] border border-zinc-200 dark:border-white/15 rounded-2xl overflow-hidden shadow-2xl flex flex-col"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-[#1a1a1e]">
-              <span className="text-xs sm:text-sm font-medium text-zinc-950 dark:text-zinc-200">
-                {selectedImage.caption}
-              </span>
-              <button
-                type="button"
-                onClick={() => setSelectedImage(null)}
-                className="p-1.5 rounded-lg text-zinc-800 hover:text-black hover:bg-black/5 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-white/10 transition-colors cursor-pointer"
-                aria-label="Close image preview"
-              >
-                <X className="w-4 h-4" aria-hidden="true" />
-              </button>
-            </div>
-            <div className="p-3 sm:p-5 overflow-auto max-h-[calc(92vh-60px)] flex items-center justify-center bg-zinc-100 dark:bg-black/70">
-              <img
-                src={selectedImage.src}
-                alt={selectedImage.caption}
-                className="w-auto h-auto max-w-full max-h-[82vh] object-contain rounded"
-              />
-            </div>
-          </div>
-        </div>
-      )}
     </article>
   );
 };

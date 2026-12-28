@@ -53,48 +53,36 @@ export const AxisAMCLogo: React.FC<LogoProps> = ({
   size,
   showText = false
 }) => {
+  const logoImgSrc = "/assets/aistudio/image_612e8d3f.png";
+
   if (showText) {
     return (
       <span className={`inline-flex items-center gap-2 flex-shrink-0 align-middle ${className}`} title="Axis AMC / Axis Mutual Fund" aria-label="Axis Mutual Fund Logo">
-        <svg 
-          viewBox="0 0 520 100" 
-          className="h-full w-auto drop-shadow-sm" 
-          fill="none" 
-          xmlns="http://www.w3.org/2000/svg"
-          style={size ? { height: size } : undefined}
-        >
-          <g fill="#971243">
-            <path d="M50 4 L 10 96 L 36 96 L 63 32 Z" />
-            <path d="M56 46 L 41 80 L 78 80 L 93 46 Z" />
-          </g>
-          <g fill="#971243">
-            <text x="108" y="72" fontFamily="system-ui, -apple-system, sans-serif" fontWeight="800" fontSize="48" letterSpacing="3">
-              AXIS MUTUAL FUND
-            </text>
-          </g>
-        </svg>
+        <img 
+          src={logoImgSrc}
+          alt="Axis Mutual Fund Logo"
+          className="h-full w-auto aspect-square object-contain flex-shrink-0"
+          style={size ? { height: size, width: size } : undefined}
+        />
+        <span className="font-extrabold tracking-[0.06em] uppercase text-[#97144D] whitespace-nowrap">
+          Axis Mutual Fund
+        </span>
       </span>
     );
   }
 
   return (
     <span 
-      className={`inline-flex items-center justify-center flex-shrink-0 align-middle rounded-full w-5 h-5 bg-[#971243] overflow-hidden ${className}`} 
+      className={`inline-flex items-center justify-center flex-shrink-0 align-middle overflow-hidden ${className}`} 
       title="Axis AMC / Axis Mutual Fund" 
       aria-label="Axis AMC Emblem"
     >
-      <svg 
-        viewBox="0 0 100 100" 
-        className="w-3.5 h-3.5" 
-        fill="none" 
-        xmlns="http://www.w3.org/2000/svg"
+      <img 
+        src={logoImgSrc}
+        alt="Axis Mutual Fund"
+        className="h-full w-auto aspect-square object-contain"
         style={size ? { height: size, width: size } : undefined}
-      >
-        <g fill="#FFFFFF">
-          <path d="M52 8 L 14 92 L 38 92 L 64 32 Z" />
-          <path d="M56 46 L 43 78 L 78 78 L 92 46 Z" />
-        </g>
-      </svg>
+      />
     </span>
   );
 };
@@ -104,13 +92,15 @@ export const TEDLogo: React.FC<LogoProps> = ({
 }) => {
   return (
     <span 
-      className={`inline-flex items-center justify-center flex-shrink-0 align-middle rounded-full w-5 h-5 bg-gradient-to-tr from-[#3b82f6] to-[#06b6d4] shadow-sm ${className}`} 
-      title="TED Intelligence" 
-      aria-label="TED Emblem"
+      className={`inline-flex items-center justify-center flex-shrink-0 align-middle bg-[#013299] overflow-hidden aspect-[2.1/1] ${className}`} 
+      title="TED — The Engineering Dashboard" 
+      aria-label="TED Logo"
     >
-      <svg viewBox="0 0 24 24" className="w-3 h-3 text-white" fill="currentColor">
-        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-      </svg>
+      <img
+        src="/assets/ted_logo_blue.png"
+        alt="TED"
+        className="w-full h-full object-contain"
+      />
     </span>
   );
 };
@@ -137,16 +127,15 @@ export const CrimeAnalyticsLogo: React.FC<LogoProps> = ({
 }) => {
   return (
     <span 
-      className={`inline-flex items-center justify-center flex-shrink-0 align-middle rounded-full w-5 h-5 bg-gradient-to-tr from-[#8b5cf6] to-[#6366f1] shadow-sm ${className}`} 
+      className={`inline-flex items-center justify-center flex-shrink-0 align-middle bg-white overflow-hidden aspect-square ${className}`} 
       title="Crime Analytics" 
-      aria-label="Crime Analytics Emblem"
+      aria-label="Crime Analytics Logo"
     >
-      <svg viewBox="0 0 24 24" className="w-3 h-3 text-white" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="10" />
-        <line x1="22" y1="12" x2="18" y2="12" />
-        <line x1="12" y1="6" x2="12" y2="2" />
-        <line x1="12" y1="22" x2="12" y2="18" />
-      </svg>
+      <img
+        src="/assets/crime_analytics_logo.png"
+        alt="Crime Analytics"
+        className="w-full h-full object-contain"
+      />
     </span>
   );
 };
@@ -156,14 +145,15 @@ export const QFundLogo: React.FC<LogoProps> = ({
 }) => {
   return (
     <span 
-      className={`inline-flex items-center justify-center flex-shrink-0 align-middle rounded-full w-5 h-5 bg-gradient-to-tr from-[#0891b2] to-[#06b6d4] shadow-sm ${className}`} 
-      title="Q-Fund Lending Platform" 
-      aria-label="Q-Fund Emblem"
+      className={`inline-flex items-center justify-center flex-shrink-0 align-middle bg-[#F0F3FA] overflow-hidden aspect-[2.1/1] ${className}`} 
+      title="Virinchi — Q-Fund Lending Platform" 
+      aria-label="Virinchi Logo"
     >
-      <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="11" cy="11" r="7" />
-        <line x1="16" y1="16" x2="21" y2="21" />
-      </svg>
+      <img
+        src="/assets/aistudio/image_a7907c30.png"
+        alt="Virinchi"
+        className="w-full h-full object-cover object-[50%_44%]"
+      />
     </span>
   );
 };

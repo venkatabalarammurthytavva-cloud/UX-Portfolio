@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { AppIcon } from './AppIcon';
-import tedVisual from '../assets/images/ted_platform_visual_1788106429517.jpg';
 
 interface EngineeringIntelligenceCaseStudyProps {
   onBack: () => void;
@@ -200,15 +199,6 @@ export const EngineeringIntelligenceCaseStudy: React.FC<EngineeringIntelligenceC
                 </span>
               </div>
             </div>
-          </div>
-
-          {/* Supplied Visual Asset without container */}
-          <div className="w-full max-w-[1080px] overflow-hidden">
-            <img
-              src={tedVisual}
-              alt="Engineering Intelligence Platform Interface"
-              className="w-full h-auto object-contain max-h-[640px] rounded-2xl"
-            />
           </div>
         </section>
 

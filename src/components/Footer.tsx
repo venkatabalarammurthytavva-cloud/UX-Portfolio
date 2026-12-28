@@ -55,7 +55,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
         <div className="pt-6 mt-8 sm:mt-10 border-t border-zinc-200 dark:border-[#222220] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
           {/* Author Details - Styled to match Made with Precision */}
           <div className="font-mono text-xs sm:text-sm text-zinc-800 dark:text-[#707074] tracking-tight">
-            © Tavva Balaram · 2026 · Senior UI/UX Product Designer
+            © Tavva Balaram · 2026 · Senior Product Designer
           </div>
 
           {/* Attribution */}

@@ -1,9 +1,9 @@
 import { CaseStudy, ShopItem, MusicTrack, DesignToken, MusicPlatformPlaylist } from '../types';
-import tedVisual from '../assets/images/ted_platform_visual_1788106429517.jpg';
-import bobVisual from '../assets/images/bob_banking_audit_1788106457893.jpg';
-import axisVisual from '../assets/images/axis_amc_wealth_1788106472766.jpg';
-import crimeVisual from '../assets/images/crime_analytics_visual_1788106508732.jpg';
-import qfundVisual from '../assets/images/qfund_lending_platform.svg';
+import tedVisual from '../assets/images/ted_case_study_thumbnail.jpg';
+import bobVisual from '../assets/images/bob_case_study_thumbnail.jpg';
+import axisVisual from '../assets/images/axis_amc_thumbnail_v3.jpg';
+import crimeVisual from '../assets/images/crime_case_study_thumbnail.jpg';
+import qfundVisual from '../assets/images/qfund_case_study_thumbnail.jpg';
 
 export const PROFILE_IMAGE = "https://lh3.googleusercontent.com/aida-public/AB6AXuCfyn6AHFwsnb8ed7fqgaJGMHPFsXxZds6ejl0tDmO1tHjyCpgc2BCmZBlbSI0vQ_xCWpuiMvP9KZv23C_coIlbTNR96LdwCurHmYs3wE_ssic7qTj4e3_jolxtUOWms8mYyvxEJ_7tbJ3NHLm-VTQbsyiiKbT76iZokRYzNqZXBrsz3xYCQiE71mTbDoWpx77Jrqhq7Nac3EhK-R46R8Ls_clzVgDf6fqVlcNcBDeckfeTl5V2nIR50algAyaw4X61";
 
@@ -269,7 +269,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: "Big Data & Analytics",
     indexNumber: "05 / 05",
     team: "Intelligence UX",
-    bgImage: "/assets/aistudio/pexels-cottonbro-8369512_be3cd0a3.jpg",
+    bgImage: crimeVisual,
     isLocked: false,
     metrics: [
       { label: "Records Ingested", value: "1B+" },

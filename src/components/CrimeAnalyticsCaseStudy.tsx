@@ -1,6 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { ArrowLeft, ArrowRight, X } from 'lucide-react';
-import evidenceBoardVisual from '../assets/images/crime_investigation_evidence_board.png';
+import React, { useEffect } from 'react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 interface CrimeAnalyticsCaseStudyProps {
   onBack: () => void;
@@ -11,25 +10,10 @@ export const CrimeAnalyticsCaseStudy: React.FC<CrimeAnalyticsCaseStudyProps> = (
   onBack,
   onNextCaseStudy,
 }) => {
-  const [selectedImage, setSelectedImage] = useState<{ src: string; caption: string } | null>(null);
-
   // Scroll to top on mount
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, []);
-
-  // Close lightbox on Escape key
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setSelectedImage(null);
-      }
-    };
-    if (selectedImage) {
-      window.addEventListener('keydown', handleKeyDown);
-    }
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedImage]);
 
   return (
     <article className="relative w-full bg-white text-zinc-950 dark:bg-[#09090b] dark:text-[#e4e4e7] min-h-screen selection:bg-amber-500/25 selection:text-amber-900 dark:selection:text-amber-200">
@@ -88,18 +72,6 @@ export const CrimeAnalyticsCaseStudy: React.FC<CrimeAnalyticsCaseStudyProps> = (
               </div>
             </div>
           </div>
-
-          {/* Evidence Board Visual — Rounded 24px */}
-          <img
-            src={evidenceBoardVisual}
-            alt="Crime Investigation evidence board showing linked leads, suspects, maps, and evidence threads"
-            className="w-full max-w-[1080px] h-auto max-h-[640px] object-contain rounded-[24px] shadow-xl dark:shadow-2xl cursor-pointer hover:opacity-95 transition-opacity"
-            onClick={() => setSelectedImage({
-              src: evidenceBoardVisual,
-              caption: 'Crime Investigation Evidence Board — Connecting leads, suspects, locations, and incident intelligence'
-            })}
-            loading="lazy"
-          />
 
           {/* Project Metadata — Company, Role, Team, Read (Horizontal) */}
           <div className="py-5 border-y border-zinc-200 dark:border-white/10 max-w-[900px]">
@@ -447,42 +419,6 @@ export const CrimeAnalyticsCaseStudy: React.FC<CrimeAnalyticsCaseStudyProps> = (
         </div>
 
       </div>
-
-      {/* Lightbox Modal for Full View */}
-      {selectedImage && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 dark:bg-black/90 backdrop-blur-md animate-fadeIn"
-          onClick={() => setSelectedImage(null)}
-        >
-          <div
-            className="relative max-w-4xl max-h-[92vh] bg-white dark:bg-[#141417] border border-zinc-200 dark:border-white/15 rounded-2xl overflow-hidden shadow-2xl flex flex-col"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-[#1a1a1e]">
-              <span className="text-xs sm:text-sm font-medium text-zinc-950 dark:text-zinc-200">
-                {selectedImage.caption}
-              </span>
-              <button
-                type="button"
-                onClick={() => setSelectedImage(null)}
-                className="p-1.5 rounded-lg text-zinc-800 hover:text-black hover:bg-black/5 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-white/10 transition-colors cursor-pointer"
-                aria-label="Close image preview"
-              >
-                <X className="w-4 h-4" aria-hidden="true" />
-              </button>
-            </div>
-            <div className="p-3 sm:p-5 overflow-auto max-h-[calc(92vh-60px)] flex items-center justify-center bg-zinc-100 dark:bg-black/70">
-              <img
-                src={selectedImage.src}
-                alt={selectedImage.caption}
-                className="w-auto h-auto max-w-full max-h-[82vh] object-contain rounded"
-              />
-            </div>
-          </div>
-        </div>
-      )}
     </article>
   );
 };

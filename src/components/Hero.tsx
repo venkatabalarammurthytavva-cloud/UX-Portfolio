@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { StarrySky } from './StarrySky';
 
 export const Hero: React.FC = () => {
-  const titles = ["Product Designer", "UI/UX Designer", "B2B SaaS Architect", "FinTech Specialist"];
+  const titles = ["Product Designer", "B2B SaaS Architect", "FinTech Specialist"];
   const [currentTitleIndex, setCurrentTitleIndex] = useState(0);
   const [isFading, setIsFading] = useState(false);
 
