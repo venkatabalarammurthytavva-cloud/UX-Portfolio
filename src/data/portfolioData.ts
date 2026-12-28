@@ -2,7 +2,7 @@ import { CaseStudy, ShopItem, MusicTrack, DesignToken, MusicPlatformPlaylist } f
 import tedVisual from '../assets/images/ted_case_study_thumbnail.jpg';
 import bobVisual from '../assets/images/bob_case_study_thumbnail.jpg';
 import axisVisual from '../assets/images/axis_amc_thumbnail_v3.jpg';
-import crimeVisual from '../assets/images/crime_case_study_thumbnail.jpg';
+import crimeVisual from '../assets/images/crime_case_study_thumbnail_v2.jpg';
 import qfundVisual from '../assets/images/qfund_case_study_thumbnail.jpg';
 
 export const PROFILE_IMAGE = "https://lh3.googleusercontent.com/aida-public/AB6AXuCfyn6AHFwsnb8ed7fqgaJGMHPFsXxZds6ejl0tDmO1tHjyCpgc2BCmZBlbSI0vQ_xCWpuiMvP9KZv23C_coIlbTNR96LdwCurHmYs3wE_ssic7qTj4e3_jolxtUOWms8mYyvxEJ_7tbJ3NHLm-VTQbsyiiKbT76iZokRYzNqZXBrsz3xYCQiE71mTbDoWpx77Jrqhq7Nac3EhK-R46R8Ls_clzVgDf6fqVlcNcBDeckfeTl5V2nIR50algAyaw4X61";
