@@ -1,4 +1,14 @@
 import React, { useState } from 'react';
+import {
+  CheckCircle2,
+  Download,
+  LayoutGrid,
+  MousePointerClick,
+  Palette,
+  Sparkles,
+  Table,
+  Type,
+} from 'lucide-react';
 import { DESIGN_TOKENS } from '../data/portfolioData';
 
 export const DesignSystemExplorer: React.FC = () => {
@@ -60,7 +70,7 @@ export const DesignSystemExplorer: React.FC = () => {
           onClick={exportTokensJson}
           className="flex items-center gap-2 px-6 py-3 bg-zinc-950 text-white hover:bg-emerald-700 dark:bg-white dark:text-black font-label-caps text-xs uppercase tracking-widest font-bold rounded-xl dark:hover:bg-emerald-400 transition-all shadow-lg focus:ring-2 focus:ring-emerald-400 cursor-pointer"
         >
-          <span className="material-symbols-outlined text-base" aria-hidden="true">download</span>
+          <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
           Export Tokens (.JSON)
         </button>
       </div>
@@ -69,7 +79,7 @@ export const DesignSystemExplorer: React.FC = () => {
       <div className="space-y-6 relative z-10">
         <div className="flex justify-between items-center">
           <h3 className="font-label-caps text-sm uppercase tracking-widest text-zinc-800 dark:text-[#c5c6ca] flex items-center gap-2">
-            <span className="material-symbols-outlined text-emerald-700 dark:text-emerald-400 text-base" aria-hidden="true">palette</span>
+            <Palette className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" aria-hidden="true" />
             01 / Atomic Design Tokens
           </h3>
           <div className="sr-only" aria-live="polite">
@@ -120,7 +130,7 @@ export const DesignSystemExplorer: React.FC = () => {
       <div className="relative z-10 bg-white border border-zinc-200 dark:bg-[#1A1A1C] dark:border-[#27272A] p-8 rounded-2xl space-y-6 shadow-xs">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-zinc-200 dark:border-[#27272A] pb-4">
           <h3 className="font-label-caps text-sm uppercase tracking-widest text-zinc-800 dark:text-[#c5c6ca] flex items-center gap-2">
-            <span className="material-symbols-outlined text-blue-700 dark:text-blue-400 text-base" aria-hidden="true">text_fields</span>
+            <Type className="w-4 h-4 text-blue-700 dark:text-blue-400 shrink-0" aria-hidden="true" />
             02 / Typography Hierarchy & Scale
           </h3>
 
@@ -174,7 +184,7 @@ export const DesignSystemExplorer: React.FC = () => {
         {/* Buttons & Status Chips */}
         <div className="bg-white border border-zinc-200 dark:bg-[#1A1A1C] dark:border-[#27272A] p-8 rounded-2xl space-y-6 shadow-xs">
           <h3 className="font-label-caps text-sm uppercase tracking-widest text-zinc-800 dark:text-[#c5c6ca] flex items-center gap-2">
-            <span className="material-symbols-outlined text-emerald-700 dark:text-emerald-400 text-base" aria-hidden="true">smart_button</span>
+            <MousePointerClick className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" aria-hidden="true" />
             03 / Button & Status Tokens
           </h3>
 
@@ -189,7 +199,7 @@ export const DesignSystemExplorer: React.FC = () => {
                 Secondary Ghost
               </button>
               <button type="button" className="px-6 py-3 bg-emerald-50 border border-emerald-200 text-emerald-800 dark:bg-emerald-500/10 dark:border-emerald-500/30 dark:text-emerald-400 font-label-caps text-xs uppercase tracking-widest font-medium rounded flex items-center gap-2 focus:ring-2 focus:ring-emerald-400 cursor-pointer">
-                <span className="material-symbols-outlined text-sm" aria-hidden="true">check_circle</span>
+                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 System Action
               </button>
             </div>
@@ -215,7 +225,7 @@ export const DesignSystemExplorer: React.FC = () => {
         {/* Dynamic Bento Box Playground */}
         <div className="bg-white border border-zinc-200 dark:bg-[#1A1A1C] dark:border-[#27272A] p-8 rounded-2xl space-y-6 shadow-xs">
           <h3 className="font-label-caps text-sm uppercase tracking-widest text-zinc-800 dark:text-[#c5c6ca] flex items-center gap-2">
-            <span className="material-symbols-outlined text-purple-700 dark:text-purple-400 text-base" aria-hidden="true">dashboard_customize</span>
+            <LayoutGrid className="w-4 h-4 text-purple-700 dark:text-purple-400 shrink-0" aria-hidden="true" />
             04 / Dynamic Bento Card Configurator
           </h3>
 
@@ -249,7 +259,7 @@ export const DesignSystemExplorer: React.FC = () => {
               <span className="font-label-caps text-[10px] text-emerald-800 dark:text-emerald-400 uppercase tracking-widest">
                 {bentoCategory}
               </span>
-              <span className="material-symbols-outlined text-zinc-950 dark:text-white text-lg" aria-hidden="true">auto_awesome</span>
+              <Sparkles className="w-4 h-4 text-zinc-950 dark:text-white shrink-0" aria-hidden="true" />
             </div>
             <h4 className="font-display text-2xl font-bold text-zinc-950 dark:text-white">{bentoTitle}</h4>
             <p className="text-xs text-zinc-800 dark:text-zinc-300">
@@ -262,7 +272,7 @@ export const DesignSystemExplorer: React.FC = () => {
       {/* 4. High Density FinTech Data Table */}
       <div className="relative z-10 bg-white border border-zinc-200 dark:bg-[#1A1A1C] dark:border-[#27272A] p-8 rounded-2xl space-y-6 shadow-xs">
         <h3 className="font-label-caps text-sm uppercase tracking-widest text-zinc-800 dark:text-[#c5c6ca] flex items-center gap-2">
-          <span className="material-symbols-outlined text-emerald-700 dark:text-emerald-400 text-base" aria-hidden="true">table_chart</span>
+          <Table className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" aria-hidden="true" />
           05 / Enterprise Data Table Spec
         </h3>
 

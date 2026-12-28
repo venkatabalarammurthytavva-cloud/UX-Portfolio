@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { BadgeCheck, Send, Sparkles, X } from 'lucide-react';
 import { ChatMessage } from '../types';
 import { PROFILE_IMAGE } from '../data/portfolioData';
 
@@ -127,7 +128,7 @@ export const AIChatDrawer: React.FC<AIChatDrawerProps> = ({ isOpen, onClose }) =
             <div>
               <h3 id="chat-drawer-title" className="font-display font-bold text-sm text-black dark:text-white flex items-center gap-1">
                 Balaram's AI Twin
-                <span className="material-symbols-outlined text-emerald-700 dark:text-emerald-400 text-sm" aria-hidden="true">verified</span>
+                <BadgeCheck className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" aria-hidden="true" />
               </h3>
               <p className="font-label-caps text-[10px] text-emerald-800 dark:text-emerald-400 uppercase">Powered by Gemini 2.5 Flash</p>
             </div>
@@ -140,7 +141,7 @@ export const AIChatDrawer: React.FC<AIChatDrawerProps> = ({ isOpen, onClose }) =
             aria-label="Close AI Chat Drawer"
             className="text-zinc-800 hover:text-black dark:text-zinc-300 dark:hover:text-white p-2 rounded-full focus:ring-2 focus:ring-emerald-400"
           >
-            <span className="material-symbols-outlined text-xl" aria-hidden="true">close</span>
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
@@ -168,7 +169,7 @@ export const AIChatDrawer: React.FC<AIChatDrawerProps> = ({ isOpen, onClose }) =
 
           {isLoading && (
             <div className="flex items-center gap-2 p-3 bg-zinc-100 border border-zinc-200 text-emerald-800 dark:bg-[#1A1A1C] dark:border-[#27272A] dark:text-emerald-400 rounded-2xl w-fit text-xs font-label-caps" aria-live="polite">
-              <span className="material-symbols-outlined text-sm animate-spin" aria-hidden="true">auto_awesome</span>
+              <Sparkles className="w-3.5 h-3.5 animate-spin shrink-0" aria-hidden="true" />
               <span>Thinking...</span>
             </div>
           )}
@@ -219,7 +220,7 @@ export const AIChatDrawer: React.FC<AIChatDrawerProps> = ({ isOpen, onClose }) =
               aria-label="Send message"
               className="p-2.5 bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-black disabled:opacity-50 rounded-xl transition-all focus:ring-2 focus:ring-emerald-400"
             >
-              <span className="material-symbols-outlined text-lg" aria-hidden="true">send</span>
+              <Send className="w-4 h-4" aria-hidden="true" />
             </button>
           </form>
         </div>

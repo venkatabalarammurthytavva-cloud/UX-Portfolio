@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { ArrowRight, CalendarDays, CheckCircle2, X } from 'lucide-react';
 import { CaseStudy } from '../types';
 import { 
   BankOfBarodaLogo, 
@@ -72,7 +73,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
             aria-label="Close case study details"
             className="p-2 rounded-full hover:bg-black/5 text-zinc-800 hover:text-black dark:hover:bg-white/10 dark:text-zinc-300 dark:hover:text-white transition-colors focus:ring-2 focus:ring-emerald-400"
           >
-            <span className="material-symbols-outlined text-xl" aria-hidden="true">close</span>
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
@@ -198,7 +199,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                     onClick={onOpenContact}
                     className="w-full py-3 bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-500 dark:text-black dark:hover:bg-emerald-400 font-label-caps text-xs uppercase tracking-widest font-bold rounded-xl transition-all flex items-center justify-center gap-2"
                   >
-                    <span className="material-symbols-outlined text-sm" aria-hidden="true">calendar_month</span>
+                    <CalendarDays className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     Book Strategy Call
                   </button>
                 </div>
@@ -227,7 +228,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                 <ul className="space-y-3">
                   {caseStudy.impact.map((imp, idx) => (
                     <li key={idx} className="flex items-start gap-3 text-base text-zinc-900 dark:text-[#e5e2e1]">
-                      <span className="material-symbols-outlined text-emerald-700 dark:text-emerald-400 text-lg mt-0.5" aria-hidden="true">check_circle</span>
+                      <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0 mt-1" aria-hidden="true" />
                       <span>{imp}</span>
                     </li>
                   ))}
@@ -271,7 +272,15 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                 </p>
 
                 <div className="p-4 bg-zinc-100 border border-zinc-200 text-emerald-800 dark:bg-[#0D0D0E] dark:border-[#27272A] dark:text-emerald-400 rounded-lg font-label-caps text-xs space-y-1">
-                  <div>Figma Variables (Brand Tokens) ➔ Token Transformer ➔ Style Dictionary ➔ Tailwind CSS & React Tokens</div>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span>Figma Variables (Brand Tokens)</span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
+                    <span>Token Transformer</span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
+                    <span>Style Dictionary</span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
+                    <span>Tailwind CSS &amp; React Tokens</span>
+                  </div>
                   <div className="text-zinc-800 dark:text-zinc-400">Status: Automated Sync Pipeline Active (100% WCAG AAA Compliant)</div>
                 </div>
               </div>

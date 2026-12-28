@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { ArrowRight, CheckCircle2, Download, ShoppingBag, Star, X } from 'lucide-react';
 import { SHOP_ITEMS } from '../data/portfolioData';
 import { ShopItem } from '../types';
 
@@ -57,7 +58,7 @@ export const ShopSection: React.FC = () => {
       <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-zinc-200 dark:border-[#27272A] pb-8">
         <div>
           <div className="flex items-center gap-2 mb-2">
-            <span className="material-symbols-outlined text-emerald-800 dark:text-emerald-400 text-sm" aria-hidden="true">shopping_bag</span>
+            <ShoppingBag className="w-3.5 h-3.5 text-emerald-800 dark:text-emerald-400 shrink-0" aria-hidden="true" />
             <span className="font-label-caps text-xs uppercase tracking-widest text-emerald-800 dark:text-emerald-400">
               Systems Store
             </span>
@@ -101,7 +102,7 @@ export const ShopSection: React.FC = () => {
               <div>
                 <div className="flex items-center gap-3 text-xs font-label-caps text-zinc-800 dark:text-zinc-300 mb-2">
                   <span className="flex items-center gap-1 text-amber-800 dark:text-yellow-400" aria-label={`Rated ${item.rating} out of 5 stars`}>
-                    <span className="material-symbols-outlined text-sm fill-current" aria-hidden="true">star</span>
+                    <Star className="w-3.5 h-3.5 fill-current shrink-0" aria-hidden="true" />
                     {item.rating}
                   </span>
                   <span aria-hidden="true">•</span>
@@ -132,7 +133,7 @@ export const ShopSection: React.FC = () => {
                   className="w-full sm:w-auto px-6 py-2.5 bg-zinc-950 text-white hover:bg-emerald-700 dark:bg-white dark:text-black dark:hover:bg-emerald-400 font-label-caps text-xs uppercase tracking-widest font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 shadow focus:ring-2 focus:ring-emerald-400 cursor-pointer"
                 >
                   <span>Get License</span>
-                  <span className="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 </button>
               </div>
             </div>
@@ -159,7 +160,7 @@ export const ShopSection: React.FC = () => {
               aria-label="Close product dialog"
               className="absolute top-4 right-4 text-zinc-700 hover:text-black dark:text-zinc-300 dark:hover:text-white p-2 rounded-full focus:ring-2 focus:ring-emerald-400"
             >
-              <span className="material-symbols-outlined text-xl" aria-hidden="true">close</span>
+              <X className="w-5 h-5" aria-hidden="true" />
             </button>
 
             <div className="flex items-center gap-4">
@@ -175,7 +176,7 @@ export const ShopSection: React.FC = () => {
 
             {downloadSuccess ? (
               <div className="p-4 bg-emerald-50 border border-emerald-200 dark:bg-emerald-500/10 dark:border-emerald-500/30 rounded-xl text-center space-y-2" aria-live="polite">
-                <span className="material-symbols-outlined text-3xl text-emerald-700 dark:text-emerald-400" aria-hidden="true">check_circle</span>
+                <CheckCircle2 className="w-8 h-8 text-emerald-700 dark:text-emerald-400 mx-auto" aria-hidden="true" />
                 <div className="font-display font-bold text-emerald-800 dark:text-emerald-400">Download Triggered!</div>
                 <div className="text-xs text-zinc-800 dark:text-zinc-300">Your resource package is downloading. Check your browser downloads folder.</div>
               </div>
@@ -185,7 +186,7 @@ export const ShopSection: React.FC = () => {
                 onClick={confirmDownload}
                 className="w-full py-3 bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-500 dark:text-black dark:hover:bg-emerald-400 font-label-caps text-xs uppercase tracking-widest font-bold rounded-xl transition-all flex items-center justify-center gap-2 focus:ring-2 focus:ring-emerald-400 cursor-pointer"
               >
-                <span className="material-symbols-outlined text-base" aria-hidden="true">download</span>
+                <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
                 Download Resource File
               </button>
             )}

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { CASE_STUDIES } from '../data/portfolioData';
 import { CaseStudy } from '../types';
 import { useTheme } from '../context/ThemeContext';
@@ -320,7 +321,7 @@ export const FeaturedWork: React.FC<FeaturedWorkProps> = ({ onSelectCaseStudy })
                       className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-5 py-3 sm:py-2.5 rounded-full bg-zinc-950 text-white hover:bg-black dark:bg-white dark:text-black dark:hover:bg-zinc-100 text-xs sm:text-[13px] font-semibold tracking-wide uppercase font-label-caps cursor-pointer transition-all duration-200 hover:scale-[1.02] sm:hover:scale-[1.04] active:scale-95 shadow-md"
                     >
                       <span>Read Case Study</span>
-                      <span className="text-sm transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">→</span>
+                      <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 shrink-0" strokeWidth={2} aria-hidden="true" />
                     </button>
                   </div>
                 </div>

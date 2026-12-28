@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 import qfundUserPersona from '../assets/images/qfund_user_persona_korina.png';
 import qfundFlowchart from '../assets/images/qfund_loan_decision_flowchart.png';
 import qfundBorrowerHistory from '../assets/images/qfund_dp_borrower_history.png';
@@ -122,7 +123,7 @@ export const QFundCaseStudy: React.FC<QFundCaseStudyProps> = ({
             className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-zinc-800 hover:text-amber-800 dark:text-zinc-400 dark:hover:text-amber-300 transition-colors cursor-pointer group"
             aria-label="Return to Selected Work"
           >
-            <span className="transition-transform group-hover:-translate-x-1">←</span>
+            <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1 shrink-0" strokeWidth={2} aria-hidden="true" />
             <span>Back to Selected Work</span>
           </button>
 
@@ -302,9 +303,7 @@ export const QFundCaseStudy: React.FC<QFundCaseStudyProps> = ({
                         {step}
                       </span>
                       {idx < designProcessSteps.length - 1 && (
-                        <span className="text-amber-800 dark:text-amber-400 font-bold px-1" aria-hidden="true">
-                          →
-                        </span>
+                        <ArrowRight className="w-3.5 h-3.5 text-amber-800 dark:text-amber-400 shrink-0" strokeWidth={2} aria-hidden="true" />
                       )}
                     </React.Fragment>
                   ))}
@@ -661,7 +660,7 @@ export const QFundCaseStudy: React.FC<QFundCaseStudyProps> = ({
             onClick={onBack}
             className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-zinc-800 hover:text-black dark:text-zinc-400 dark:hover:text-white transition-colors cursor-pointer group"
           >
-            <span className="transition-transform group-hover:-translate-x-1">←</span>
+            <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1 shrink-0" strokeWidth={2} aria-hidden="true" />
             <span>Return to Selected Work</span>
           </button>
 
@@ -672,7 +671,7 @@ export const QFundCaseStudy: React.FC<QFundCaseStudyProps> = ({
               className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-amber-800 hover:text-amber-950 dark:text-amber-400 dark:hover:text-amber-300 font-semibold transition-colors cursor-pointer group"
             >
               <span>Next Case Study</span>
-              <span className="transition-transform group-hover:translate-x-1">→</span>
+              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1 shrink-0" strokeWidth={2} aria-hidden="true" />
             </button>
           )}
         </div>
@@ -701,7 +700,7 @@ export const QFundCaseStudy: React.FC<QFundCaseStudyProps> = ({
                 className="p-1.5 rounded-lg text-zinc-800 hover:text-black hover:bg-black/5 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-white/10 transition-colors cursor-pointer"
                 aria-label="Close image preview"
               >
-                <span className="material-symbols-outlined text-lg">close</span>
+                <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
             <div className="p-3 sm:p-5 overflow-auto max-h-[calc(92vh-60px)] flex items-center justify-center bg-zinc-100 dark:bg-black/70">

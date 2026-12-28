@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 import researchSession1 from '../assets/images/bob_research_session_1.png';
 import researchSession2 from '../assets/images/bob_research_session_2.png';
 import userSurveyHardik from '../assets/images/bob_user_survey_hardik.png';
@@ -58,7 +59,7 @@ export const BOBEpayCaseStudy: React.FC<BOBEpayCaseStudyProps> = ({
             className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-zinc-800 hover:text-orange-800 dark:text-zinc-400 dark:hover:text-orange-300 transition-colors cursor-pointer group"
             aria-label="Return to Selected Work"
           >
-            <span className="transition-transform group-hover:-translate-x-1">←</span>
+            <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1 shrink-0" strokeWidth={2} aria-hidden="true" />
             <span>Back to Selected Work</span>
           </button>
 
@@ -134,7 +135,7 @@ export const BOBEpayCaseStudy: React.FC<BOBEpayCaseStudyProps> = ({
         {/* =========================================================================
             SECTION: CUSTOMERS WERE STRUGGLING
         ========================================================================= */}
-        <section id="customers-struggling" className="flex flex-col gap-6 max-w-[820px]">
+        <section id="customers-struggling" className="flex flex-col gap-6 max-w-[900px]">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black dark:text-white tracking-tight">
             Customers were struggling
           </h2>
@@ -157,7 +158,7 @@ export const BOBEpayCaseStudy: React.FC<BOBEpayCaseStudyProps> = ({
         {/* =========================================================================
             SECTION: THE FRICTION
         ========================================================================= */}
-        <section id="the-friction" className="flex flex-col gap-6 max-w-[820px]">
+        <section id="the-friction" className="flex flex-col gap-6 max-w-[900px]">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black dark:text-white tracking-tight">
             The friction
           </h2>
@@ -176,7 +177,7 @@ export const BOBEpayCaseStudy: React.FC<BOBEpayCaseStudyProps> = ({
             SECTION: WHAT USERS TOLD US
         ========================================================================= */}
         <section id="what-users-told-us" className="flex flex-col gap-8 max-w-[1080px]">
-          <div className="space-y-4 max-w-[820px]">
+          <div className="space-y-4 max-w-[900px]">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black dark:text-white tracking-tight">
               What users told us
             </h2>
@@ -227,7 +228,7 @@ export const BOBEpayCaseStudy: React.FC<BOBEpayCaseStudyProps> = ({
         {/* =========================================================================
             SECTION: THE CONSTRAINTS
         ========================================================================= */}
-        <section id="the-constraints" className="flex flex-col gap-6 max-w-[820px]">
+        <section id="the-constraints" className="flex flex-col gap-6 max-w-[900px]">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black dark:text-white tracking-tight">
             The constraints
           </h2>
@@ -250,7 +251,7 @@ export const BOBEpayCaseStudy: React.FC<BOBEpayCaseStudyProps> = ({
         {/* =========================================================================
             SECTION: COMPETITIVE ANALYSIS
         ========================================================================= */}
-        <section id="competitive-analysis" className="flex flex-col gap-6 max-w-[820px]">
+        <section id="competitive-analysis" className="flex flex-col gap-6 max-w-[900px]">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black dark:text-white tracking-tight">
             Competitive Analysis
           </h2>
@@ -269,7 +270,7 @@ export const BOBEpayCaseStudy: React.FC<BOBEpayCaseStudyProps> = ({
             SECTION: FINDING THE PATTERNS
         ========================================================================= */}
         <section id="finding-the-patterns" className="flex flex-col gap-8 max-w-[1080px]">
-          <div className="space-y-4 max-w-[820px]">
+          <div className="space-y-4 max-w-[900px]">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black dark:text-white tracking-tight">
               Finding the patterns
             </h2>
@@ -334,8 +335,8 @@ export const BOBEpayCaseStudy: React.FC<BOBEpayCaseStudyProps> = ({
         {/* =========================================================================
             SECTION: THE RECOMMENDATIONS
         ========================================================================= */}
-        <section id="the-recommendations" className="flex flex-col gap-10">
-          <div className="space-y-3 max-w-[860px]">
+        <section id="the-recommendations" className="flex flex-col gap-10 max-w-[1080px]">
+          <div className="space-y-3 max-w-[900px]">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black dark:text-white tracking-tight">
               The recommendations
             </h2>
@@ -344,7 +345,7 @@ export const BOBEpayCaseStudy: React.FC<BOBEpayCaseStudyProps> = ({
             </p>
           </div>
 
-          <div className="flex flex-col gap-8 border-l border-zinc-200 dark:border-white/10 pl-6 sm:pl-8 max-w-[860px]">
+          <div className="flex flex-col gap-8 border-l border-zinc-200 dark:border-white/10 pl-6 sm:pl-8 max-w-[900px]">
             {/* Recommendation 1 */}
             <div className="space-y-2">
               <h3 className="text-xl sm:text-2xl font-bold text-black dark:text-white tracking-tight">
@@ -418,7 +419,7 @@ export const BOBEpayCaseStudy: React.FC<BOBEpayCaseStudyProps> = ({
         {/* =========================================================================
             SECTION: AI-ASSISTED BANKING
         ========================================================================= */}
-        <section id="ai-assisted-banking" className="flex flex-col gap-6 max-w-[820px]">
+        <section id="ai-assisted-banking" className="flex flex-col gap-6 max-w-[900px]">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black dark:text-white tracking-tight">
             AI-assisted banking
           </h2>
@@ -444,34 +445,18 @@ export const BOBEpayCaseStudy: React.FC<BOBEpayCaseStudyProps> = ({
         {/* =========================================================================
             SECTION: WHAT CHANGED
         ========================================================================= */}
-        <section id="what-changed" className="flex flex-col gap-12">
-          <div className="space-y-3 max-w-[860px]">
+        <section id="what-changed" className="flex flex-col gap-12 max-w-[1080px]">
+          <div className="space-y-3 max-w-[900px]">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black dark:text-white tracking-tight">
               What changed
             </h2>
           </div>
 
           {/* Sub-block 1: From friction to clearer journeys */}
-          <div className="space-y-4 max-w-[860px]">
+          <div className="space-y-4 max-w-[900px]">
             <h3 className="text-xl sm:text-2xl font-bold text-black dark:text-white tracking-tight">
               From friction to clearer journeys.
             </h3>
-
-            <p className="text-base text-zinc-900 dark:text-zinc-300 font-normal">
-              <strong>Before → After</strong>
-            </p>
-
-            <p className="text-base text-zinc-900 dark:text-zinc-300 font-normal leading-relaxed">
-              Show your strongest <strong>Before → After</strong> screens here.
-            </p>
-
-            <p className="text-base text-zinc-900 dark:text-zinc-300 font-normal leading-relaxed">
-              Focus on the areas where your recommendations made the biggest difference:
-            </p>
-
-            <p className="text-base sm:text-lg text-orange-800 dark:text-orange-400 font-medium">
-              <strong>Navigation · Task Flow · Information Hierarchy · Error Handling · Feature Discovery</strong>
-            </p>
           </div>
 
           {/* Audit & Redesign Visuals — 3x3 Matrix layout without containers */}
@@ -521,7 +506,7 @@ export const BOBEpayCaseStudy: React.FC<BOBEpayCaseStudyProps> = ({
           </div>
 
           {/* Closing note for What changed */}
-          <div className="max-w-[860px] pt-2">
+          <div className="max-w-[900px] pt-2">
             <p className="text-base sm:text-lg text-zinc-900 dark:text-zinc-300 font-normal leading-relaxed">
               The audit turned recurring customer frustrations into a <strong className="font-semibold text-black dark:text-white">focused set of UX improvements that the product team could act on.</strong>
             </p>
@@ -531,7 +516,7 @@ export const BOBEpayCaseStudy: React.FC<BOBEpayCaseStudyProps> = ({
         {/* =========================================================================
             SECTION: WHAT I LEARNED
         ========================================================================= */}
-        <section id="what-i-learned" className="flex flex-col gap-6 max-w-[820px]">
+        <section id="what-i-learned" className="flex flex-col gap-6 max-w-[900px]">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black dark:text-white tracking-tight">
             What I learned
           </h2>
@@ -568,7 +553,7 @@ export const BOBEpayCaseStudy: React.FC<BOBEpayCaseStudyProps> = ({
             onClick={onBack}
             className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-zinc-800 hover:text-black dark:text-zinc-400 dark:hover:text-white transition-colors cursor-pointer group"
           >
-            <span className="transition-transform group-hover:-translate-x-1">←</span>
+            <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1 shrink-0" strokeWidth={2} aria-hidden="true" />
             <span>Return to Selected Work</span>
           </button>
 
@@ -579,7 +564,7 @@ export const BOBEpayCaseStudy: React.FC<BOBEpayCaseStudyProps> = ({
               className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-orange-800 hover:text-orange-950 dark:text-orange-400 dark:hover:text-orange-300 font-semibold transition-colors cursor-pointer group"
             >
               <span>Next Case Study</span>
-              <span className="transition-transform group-hover:translate-x-1">→</span>
+              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1 shrink-0" strokeWidth={2} aria-hidden="true" />
             </button>
           )}
         </div>
@@ -608,7 +593,7 @@ export const BOBEpayCaseStudy: React.FC<BOBEpayCaseStudyProps> = ({
                 className="p-1.5 rounded-lg text-zinc-800 hover:text-black hover:bg-black/5 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-white/10 transition-colors cursor-pointer"
                 aria-label="Close image preview"
               >
-                <span className="material-symbols-outlined text-lg">close</span>
+                <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
             <div className="p-3 sm:p-5 overflow-auto max-h-[calc(92vh-60px)] flex items-center justify-center bg-zinc-100 dark:bg-black/70">

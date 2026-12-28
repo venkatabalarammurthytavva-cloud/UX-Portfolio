@@ -1,4 +1,6 @@
 import React from 'react';
+import { Eye } from 'lucide-react';
+import { AppIcon } from './AppIcon';
 import { CaseStudy } from '../types';
 
 interface CaseStudyCardProps {
@@ -26,9 +28,9 @@ export const CaseStudyCard: React.FC<CaseStudyCardProps> = ({ caseStudy, onSelec
             className="h-6 w-auto brightness-200"
           />
         ) : caseStudy.icon ? (
-          <span className="material-symbols-outlined text-white text-xl" aria-hidden="true">{caseStudy.icon}</span>
+          <AppIcon name={caseStudy.icon} className="w-5 h-5 text-white" />
         ) : (
-          <span className="material-symbols-outlined text-white text-xl" aria-hidden="true">dataset</span>
+          <AppIcon name="dataset" className="w-5 h-5 text-white" />
         )}
         <span className="font-label-caps text-xs uppercase tracking-widest text-white/90 font-medium">
           {caseStudy.title}
@@ -54,9 +56,7 @@ export const CaseStudyCard: React.FC<CaseStudyCardProps> = ({ caseStudy, onSelec
           aria-label={`View case study: ${caseStudy.title} — ${caseStudy.subtitle}`}
           className="flex items-center gap-2 px-6 py-3 border border-white/20 rounded-full bg-white/10 backdrop-blur-md hover:bg-white/20 group-hover:border-emerald-400/50 transition-all text-xs font-label-caps uppercase tracking-widest text-white shadow-lg focus:ring-2 focus:ring-emerald-400"
         >
-          <span className="material-symbols-outlined text-sm text-emerald-400" aria-hidden="true">
-            visibility
-          </span>
+          <Eye className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
           <span>View case study</span>
         </button>
 

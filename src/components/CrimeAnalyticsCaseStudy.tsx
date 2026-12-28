@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 import evidenceBoardVisual from '../assets/images/crime_investigation_evidence_board.png';
 
 interface CrimeAnalyticsCaseStudyProps {
@@ -42,7 +43,7 @@ export const CrimeAnalyticsCaseStudy: React.FC<CrimeAnalyticsCaseStudyProps> = (
             className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-zinc-800 hover:text-amber-800 dark:text-zinc-400 dark:hover:text-amber-300 transition-colors cursor-pointer group"
             aria-label="Return to Selected Work"
           >
-            <span className="transition-transform group-hover:-translate-x-1">←</span>
+            <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1 shrink-0" strokeWidth={2} aria-hidden="true" />
             <span>Back to Selected Work</span>
           </button>
 
@@ -92,7 +93,7 @@ export const CrimeAnalyticsCaseStudy: React.FC<CrimeAnalyticsCaseStudyProps> = (
           <img
             src={evidenceBoardVisual}
             alt="Crime Investigation evidence board showing linked leads, suspects, maps, and evidence threads"
-            className="w-full max-w-[900px] h-auto object-contain rounded-[24px] shadow-xl dark:shadow-2xl cursor-pointer hover:opacity-95 transition-opacity"
+            className="w-full max-w-[1080px] h-auto max-h-[640px] object-contain rounded-[24px] shadow-xl dark:shadow-2xl cursor-pointer hover:opacity-95 transition-opacity"
             onClick={() => setSelectedImage({
               src: evidenceBoardVisual,
               caption: 'Crime Investigation Evidence Board — Connecting leads, suspects, locations, and incident intelligence'
@@ -196,7 +197,7 @@ export const CrimeAnalyticsCaseStudy: React.FC<CrimeAnalyticsCaseStudyProps> = (
         {/* =========================================================================
             SECTION: DESIGNED TO SAVE INVESTIGATORS TIME (FEATURE CARDS)
         ========================================================================= */}
-        <section id="designed-to-save-time" className="flex flex-col gap-12">
+        <section id="designed-to-save-time" className="flex flex-col gap-12 max-w-[1080px]">
           <div className="space-y-4 max-w-[900px]">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black dark:text-white tracking-tight">
               Designed to save investigators time
@@ -207,7 +208,7 @@ export const CrimeAnalyticsCaseStudy: React.FC<CrimeAnalyticsCaseStudyProps> = (
           </div>
 
           {/* Visual Feature Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
 
             {/* Feature Card 1: Patrol Dashboard */}
             <div className="p-8 rounded-2xl bg-zinc-50 border border-zinc-200 dark:bg-[#111114] dark:border-white/10 flex flex-col justify-between space-y-4 hover:border-amber-500/40 dark:hover:border-amber-400/30 transition-colors">
@@ -395,7 +396,7 @@ export const CrimeAnalyticsCaseStudy: React.FC<CrimeAnalyticsCaseStudyProps> = (
         {/* =========================================================================
             SECTION: WHAT I LEARNED
         ========================================================================= */}
-        <section id="what-i-learned" className="flex flex-col gap-6 max-w-[860px]">
+        <section id="what-i-learned" className="flex flex-col gap-6 max-w-[900px]">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black dark:text-white tracking-tight">
             What I learned
           </h2>
@@ -429,7 +430,7 @@ export const CrimeAnalyticsCaseStudy: React.FC<CrimeAnalyticsCaseStudyProps> = (
             onClick={onBack}
             className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-zinc-800 hover:text-black dark:text-zinc-400 dark:hover:text-white transition-colors cursor-pointer group"
           >
-            <span className="transition-transform group-hover:-translate-x-1">←</span>
+            <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1 shrink-0" strokeWidth={2} aria-hidden="true" />
             <span>Return to Selected Work</span>
           </button>
 
@@ -440,42 +441,45 @@ export const CrimeAnalyticsCaseStudy: React.FC<CrimeAnalyticsCaseStudyProps> = (
               className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-amber-800 hover:text-amber-950 dark:text-amber-400 dark:hover:text-amber-300 font-semibold transition-colors cursor-pointer group"
             >
               <span>Next Case Study</span>
-              <span className="transition-transform group-hover:translate-x-1">→</span>
+              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1 shrink-0" strokeWidth={2} aria-hidden="true" />
             </button>
           )}
         </div>
 
       </div>
 
-      {/* Lightbox Modal */}
+      {/* Lightbox Modal for Full View */}
       {selectedImage && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 dark:bg-black/90 p-4 sm:p-8 backdrop-blur-md cursor-pointer animate-fadeIn"
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 dark:bg-black/90 backdrop-blur-md animate-fadeIn"
           onClick={() => setSelectedImage(null)}
         >
           <div
-            className="relative max-w-6xl max-h-[90vh] flex flex-col items-center cursor-default"
+            className="relative max-w-4xl max-h-[92vh] bg-white dark:bg-[#141417] border border-zinc-200 dark:border-white/15 rounded-2xl overflow-hidden shadow-2xl flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <button
-              onClick={() => setSelectedImage(null)}
-              className="absolute -top-12 right-0 text-white/80 hover:text-white p-2 rounded-full hover:bg-white/10 transition-colors"
-              aria-label="Close modal"
-            >
-              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-            <img
-              src={selectedImage.src}
-              alt={selectedImage.caption}
-              className="max-h-[80vh] w-auto max-w-full object-contain rounded-xl shadow-2xl"
-            />
-            {selectedImage.caption && (
-              <p className="mt-4 text-center text-sm sm:text-base text-zinc-200 font-medium max-w-2xl px-4">
+            <div className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-[#1a1a1e]">
+              <span className="text-xs sm:text-sm font-medium text-zinc-950 dark:text-zinc-200">
                 {selectedImage.caption}
-              </p>
-            )}
+              </span>
+              <button
+                type="button"
+                onClick={() => setSelectedImage(null)}
+                className="p-1.5 rounded-lg text-zinc-800 hover:text-black hover:bg-black/5 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-white/10 transition-colors cursor-pointer"
+                aria-label="Close image preview"
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+            <div className="p-3 sm:p-5 overflow-auto max-h-[calc(92vh-60px)] flex items-center justify-center bg-zinc-100 dark:bg-black/70">
+              <img
+                src={selectedImage.src}
+                alt={selectedImage.caption}
+                className="w-auto h-auto max-w-full max-h-[82vh] object-contain rounded"
+              />
+            </div>
           </div>
         </div>
       )}

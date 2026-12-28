@@ -5,8 +5,8 @@ import { scrollToTop } from '../utils/smoothScroll';
 import { useTheme } from '../context/ThemeContext';
 
 interface HeaderProps {
-  activeTab: 'work' | 'systems' | 'about' | 'shop';
-  setActiveTab: (tab: 'work' | 'systems' | 'about' | 'shop') => void;
+  activeTab: 'work' | 'about' | 'shop';
+  setActiveTab: (tab: 'work' | 'about' | 'shop') => void;
   onOpenAI: () => void;
   onOpenContact: () => void;
 }
@@ -29,14 +29,8 @@ export const Header: React.FC<HeaderProps> = ({
     scrollToTop();
   };
 
-  const handleSolutionsClick = () => {
-    setActiveTab('systems');
-    scrollToTop();
-  };
-
   const isHomeActive = activeTab === 'work';
   const isAboutActive = activeTab === 'about';
-  const isSolutionsActive = activeTab === 'systems';
 
   const socialBtnClass =
     'w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-zinc-100 border border-zinc-200 flex items-center justify-center text-zinc-900 hover:text-black hover:bg-zinc-200/80 hover:border-zinc-300 dark:bg-[#1A1C20] dark:border-white/20 dark:text-white/90 dark:hover:text-white dark:hover:bg-white/15 dark:hover:border-white/40 dark:hover:shadow-[0_0_12px_rgba(255,255,255,0.25)] transition-all duration-200 hover:scale-105 active:scale-95 flex-shrink-0';
@@ -98,19 +92,6 @@ export const Header: React.FC<HeaderProps> = ({
             About
           </button>
 
-          {/* Solutions */}
-          <button
-            type="button"
-            onClick={handleSolutionsClick}
-            aria-current={isSolutionsActive ? 'page' : undefined}
-            className={`px-4 py-1.5 rounded-full text-[13px] font-medium transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
-              isSolutionsActive
-                ? 'text-black bg-white border border-zinc-200 shadow-sm font-semibold dark:text-white dark:bg-white/[0.14] dark:border-white/[0.14] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.28),0_2px_8px_rgba(0,0,0,0.25)]'
-                : 'text-zinc-800 hover:text-black hover:bg-white/60 dark:text-[#A1A1AA] dark:hover:text-white dark:hover:bg-white/[0.08] border border-transparent'
-            }`}
-          >
-            Solutions
-          </button>
         </nav>
 
         {/* Right: Theme Switch + 5 Circular Social & Action Badges */}
@@ -228,14 +209,6 @@ export const Header: React.FC<HeaderProps> = ({
           className={`py-1 px-3 whitespace-nowrap rounded ${isAboutActive ? 'text-black font-semibold border-b-2 border-black dark:text-white dark:border-white' : 'hover:text-black dark:hover:text-white'}`}
         >
           About
-        </button>
-        <button
-          type="button"
-          onClick={handleSolutionsClick}
-          aria-current={isSolutionsActive ? 'page' : undefined}
-          className={`py-1 px-3 whitespace-nowrap rounded ${isSolutionsActive ? 'text-black font-semibold border-b-2 border-black dark:text-white dark:border-white' : 'hover:text-black dark:hover:text-white'}`}
-        >
-          Solutions
         </button>
       </nav>
     </header>

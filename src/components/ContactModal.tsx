@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { CalendarCheck, MailCheck, Send, X } from 'lucide-react';
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -66,7 +67,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
             aria-label="Close contact dialog"
             className="text-zinc-800 hover:text-black dark:text-zinc-300 dark:hover:text-white p-2 rounded-full focus:ring-2 focus:ring-emerald-500 dark:focus:ring-emerald-400"
           >
-            <span className="material-symbols-outlined text-xl" aria-hidden="true">close</span>
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
@@ -101,7 +102,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
           {formSubmitted ? (
             <div className="py-12 text-center space-y-4" aria-live="polite">
               <div className="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 dark:bg-emerald-500/10 dark:border-emerald-500/30 dark:text-emerald-400 flex items-center justify-center mx-auto">
-                <span className="material-symbols-outlined text-3xl" aria-hidden="true">mark_email_read</span>
+                <MailCheck className="w-7 h-7" aria-hidden="true" />
               </div>
               <h3 className="font-display text-2xl font-bold text-black dark:text-white">Message Transmitted!</h3>
               <p className="text-sm text-zinc-800 dark:text-zinc-200 max-w-sm mx-auto">
@@ -177,7 +178,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                   type="submit"
                   className="w-full py-3 bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-500 dark:text-black dark:hover:bg-emerald-400 font-label-caps text-xs uppercase tracking-widest font-bold rounded-xl transition-all flex items-center justify-center gap-2 focus:ring-2 focus:ring-emerald-400"
                 >
-                  <span className="material-symbols-outlined text-sm" aria-hidden="true">send</span>
+                  <Send className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   Send Direct Message
                 </button>
               </form>
@@ -215,7 +216,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                   onClick={() => setFormSubmitted(true)}
                   className="w-full py-3 bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-500 dark:text-black dark:hover:bg-emerald-400 font-label-caps text-xs uppercase tracking-widest font-bold rounded-xl transition-all flex items-center justify-center gap-2 focus:ring-2 focus:ring-emerald-400"
                 >
-                  <span className="material-symbols-outlined text-sm" aria-hidden="true">event_available</span>
+                  <CalendarCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   Confirm Meeting Slot ({selectedDate})
                 </button>
               </div>

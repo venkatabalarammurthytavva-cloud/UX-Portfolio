@@ -1,4 +1,6 @@
 import React from 'react';
+import { ArrowRight, ArrowUpRight, Briefcase, Building2, Calendar } from 'lucide-react';
+import { AppIcon } from './AppIcon';
 import { 
   PROFILE_IMAGE, 
   SELECTED_CLIENTS, 
@@ -91,13 +93,13 @@ export const AboutSection: React.FC = () => {
               </span>
 
               <a
-                href="/Balaram.tavva_Resume.pdf"
+                href="/assets/aistudio/Tavva_Balaram_Resume_bfae9812.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-zinc-950 hover:bg-black text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-black font-semibold text-xs rounded-full transition-all shadow-md active:scale-95 ml-auto sm:ml-0"
               >
                 <span>View Resume</span>
-                <span className="material-symbols-outlined text-sm">north_east</span>
+                <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -130,7 +132,7 @@ export const AboutSection: React.FC = () => {
                 Senior UI/UX Designer
               </h3>
               <div className="font-label-caps text-xs text-emerald-800 dark:text-emerald-400 flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-sm">calendar_today</span>
+                <Calendar className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>2024 – Present</span>
               </div>
             </div>
@@ -166,7 +168,7 @@ export const AboutSection: React.FC = () => {
                 Senior CX Designer
               </h3>
               <div className="font-label-caps text-xs text-zinc-800 dark:text-[#c5c6ca] flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-sm">calendar_today</span>
+                <Calendar className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>2022 – 2024</span>
               </div>
             </div>
@@ -202,7 +204,7 @@ export const AboutSection: React.FC = () => {
                 UI/UX Designer
               </h3>
               <div className="font-label-caps text-xs text-zinc-800 dark:text-[#c5c6ca] flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-sm">calendar_today</span>
+                <Calendar className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>2021 – 2022</span>
               </div>
             </div>
@@ -245,7 +247,7 @@ export const AboutSection: React.FC = () => {
 
         <div className="mb-10 border-b border-zinc-200 dark:border-[#27272A] pb-6">
           <div className="flex items-center gap-3 mb-2">
-            <span className="material-symbols-outlined text-black dark:text-white text-2xl">work</span>
+            <Briefcase className="w-6 h-6 text-black dark:text-white shrink-0" aria-hidden="true" />
             <h2 id="clients-heading" className="font-display text-2xl sm:text-3xl font-bold text-black dark:text-white">
               Selected Clients
             </h2>
@@ -292,7 +294,7 @@ export const AboutSection: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-3 mb-8 border-b border-zinc-200 dark:border-[#27272A] pb-6">
-          <span className="material-symbols-outlined text-black dark:text-white text-2xl">domain</span>
+          <Building2 className="w-6 h-6 text-black dark:text-white shrink-0" aria-hidden="true" />
           <h2 id="capabilities-heading" className="font-display text-2xl sm:text-3xl font-bold text-black dark:text-white">
             Domains Worked Upon
           </h2>
@@ -307,9 +309,10 @@ export const AboutSection: React.FC = () => {
             >
               <div>
                 <div className="flex items-start justify-between mb-4">
-                  <span className="material-symbols-outlined text-emerald-700 dark:text-emerald-400 text-2xl group-hover:scale-110 transition-transform duration-200">
-                    {domain.icon}
-                  </span>
+                  <AppIcon
+                    name={domain.icon}
+                    className="w-6 h-6 text-emerald-700 dark:text-emerald-400 group-hover:scale-110 transition-transform duration-200"
+                  />
                 </div>
                 <h3 className="font-label-caps text-xs uppercase tracking-wider text-zinc-950 dark:text-white font-semibold mb-1.5">
                   {domain.title}
@@ -320,8 +323,9 @@ export const AboutSection: React.FC = () => {
               </div>
 
               <div className="mt-4 pt-3 border-t border-zinc-200 dark:border-[#27272A]/80 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                <p className="text-emerald-800 dark:text-emerald-400 text-[11px] font-label-caps uppercase tracking-tight">
-                  → {domain.highlight}
+                <p className="text-emerald-800 dark:text-emerald-400 text-[11px] font-label-caps uppercase tracking-tight flex items-center gap-1.5">
+                  <ArrowRight className="w-3 h-3 shrink-0" strokeWidth={2} aria-hidden="true" />
+                  <span>{domain.highlight}</span>
                 </p>
               </div>
             </div>

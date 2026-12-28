@@ -8,7 +8,6 @@ import { BOBEpayCaseStudy } from './components/BOBEpayCaseStudy';
 import { QFundCaseStudy } from './components/QFundCaseStudy';
 import { EngineeringIntelligenceCaseStudy } from './components/EngineeringIntelligenceCaseStudy';
 import { AxisAMCCaseStudy } from './components/AxisAMCCaseStudy';
-import { SolutionsPage } from './components/SolutionsPage';
 import { AboutSection } from './components/AboutSection';
 import { ShopSection } from './components/ShopSection';
 import { AIChatDrawer } from './components/AIChatDrawer';
@@ -24,7 +23,7 @@ import {
 } from './utils/smoothScroll';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'work' | 'systems' | 'about' | 'shop'>('work');
+  const [activeTab, setActiveTab] = useState<'work' | 'about' | 'shop'>('work');
   const [selectedCaseStudy, setSelectedCaseStudy] = useState<CaseStudy | null>(null);
   const [isAxisAMCOpen, setIsAxisAMCOpen] = useState<boolean>(false);
   const [isCrimeAnalyticsOpen, setIsCrimeAnalyticsOpen] = useState<boolean>(false);
@@ -111,15 +110,6 @@ export default function App() {
         setIsBOBCaseStudyOpen(false);
         setIsQFundCaseStudyOpen(false);
         setSelectedCaseStudy(null);
-        scrollToTop(true);
-      } else if (hash === '#solutions' || hash === '#systems') {
-        setIsAxisAMCOpen(false);
-        setIsCrimeAnalyticsOpen(false);
-        setIsBOBCaseStudyOpen(false);
-        setIsQFundCaseStudyOpen(false);
-        setIsEngineeringIntelligenceOpen(false);
-        setSelectedCaseStudy(null);
-        setActiveTab('systems');
         scrollToTop(true);
       } else if (hash === '#about') {
         setIsAxisAMCOpen(false);
@@ -252,7 +242,7 @@ export default function App() {
     scrollToTop(true);
   };
 
-  const handleTabChange = (tab: 'work' | 'systems' | 'about' | 'shop') => {
+  const handleTabChange = (tab: 'work' | 'about' | 'shop') => {
     if (
       isAxisAMCOpen ||
       isCrimeAnalyticsOpen ||
@@ -338,34 +328,6 @@ export default function App() {
                   onSelectCaseStudy={handleSelectCaseStudy}
                 />
               </>
-            )}
-
-            {/* Solutions Editorial Page */}
-            {activeTab === 'systems' && (
-              <SolutionsPage
-                onSelectCaseStudy={handleSelectCaseStudy}
-                onOpenCrimeCaseStudy={() => {
-                  setIsCrimeAnalyticsOpen(true);
-                  setIsBOBCaseStudyOpen(false);
-                  setIsQFundCaseStudyOpen(false);
-                  setSelectedCaseStudy(null);
-                  window.history.pushState(null, '', '#crime-analytics');
-                }}
-                onOpenBOBCaseStudy={() => {
-                  setIsBOBCaseStudyOpen(true);
-                  setIsCrimeAnalyticsOpen(false);
-                  setIsQFundCaseStudyOpen(false);
-                  setSelectedCaseStudy(null);
-                  window.history.pushState(null, '', '#bob-epay-ux-audit');
-                }}
-                onOpenQFundCaseStudy={() => {
-                  setIsQFundCaseStudyOpen(true);
-                  setIsCrimeAnalyticsOpen(false);
-                  setIsBOBCaseStudyOpen(false);
-                  setSelectedCaseStudy(null);
-                  window.history.pushState(null, '', '#q-fund');
-                }}
-              />
             )}
 
             {/* About View */}

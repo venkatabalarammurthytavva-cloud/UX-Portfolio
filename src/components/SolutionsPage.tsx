@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { CaseStudy } from '../types';
 import { CASE_STUDIES } from '../data/portfolioData';
 
@@ -136,7 +137,7 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
               aria-label="View Axis AMC project details"
             >
               <span>View Project Details</span>
-              <span aria-hidden="true">→</span>
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
             </button>
           </div>
         </article>
@@ -199,7 +200,7 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
               aria-label="View full Bank of Baroda UX audit case study"
             >
               <span>View Full Case Study</span>
-              <span aria-hidden="true">→</span>
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
             </button>
           </div>
         </article>
@@ -262,7 +263,7 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
               aria-label="View full Q-Fund case study"
             >
               <span>View Full Case Study</span>
-              <span aria-hidden="true">→</span>
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
             </button>
           </div>
         </article>
@@ -325,7 +326,7 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
               aria-label="View TED platform details"
             >
               <span>View Project Details</span>
-              <span aria-hidden="true">→</span>
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
             </button>
           </div>
         </article>
@@ -409,7 +410,7 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
               aria-label="View full Crime Investigation Platform case study"
             >
               <span>View Full Case Study</span>
-              <span aria-hidden="true">→</span>
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
             </button>
           </div>
         </article>

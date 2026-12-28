@@ -1,4 +1,6 @@
 import React, { useEffect } from 'react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { AppIcon } from './AppIcon';
 import tedVisual from '../assets/images/ted_platform_visual_1788106429517.jpg';
 
 interface EngineeringIntelligenceCaseStudyProps {
@@ -132,7 +134,7 @@ export const EngineeringIntelligenceCaseStudy: React.FC<EngineeringIntelligenceC
             className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-zinc-800 hover:text-cyan-800 dark:text-zinc-400 dark:hover:text-cyan-300 transition-colors cursor-pointer group"
             aria-label="Return to Selected Work"
           >
-            <span className="transition-transform group-hover:-translate-x-1">←</span>
+            <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1 shrink-0" strokeWidth={2} aria-hidden="true" />
             <span>Back to Selected Work</span>
           </button>
 
@@ -250,9 +252,7 @@ export const EngineeringIntelligenceCaseStudy: React.FC<EngineeringIntelligenceC
                 className="p-5 rounded-xl bg-zinc-50 border border-zinc-200 dark:bg-[#111114] dark:border-white/10 flex items-start gap-4 shadow-sm hover:border-cyan-500/40 dark:hover:border-cyan-400/30 transition-colors"
               >
                 <div className="w-10 h-10 rounded-lg bg-cyan-50 border border-cyan-200 text-cyan-800 dark:bg-cyan-500/10 dark:border-cyan-500/20 dark:text-cyan-400 flex items-center justify-center shrink-0 mt-0.5">
-                  <span className="material-symbols-outlined text-xl" aria-hidden="true">
-                    {dm.icon}
-                  </span>
+                  <AppIcon name={dm.icon} className="w-5 h-5" />
                 </div>
                 <div className="space-y-1">
                   <h4 className="text-base sm:text-lg font-bold text-black dark:text-white tracking-tight">
@@ -350,7 +350,7 @@ export const EngineeringIntelligenceCaseStudy: React.FC<EngineeringIntelligenceC
                         {step}
                       </span>
                       {index < deliverySteps.length - 1 && (
-                        <span className="text-cyan-800 dark:text-cyan-400 font-bold px-0.5">→</span>
+                        <ArrowRight className="w-3.5 h-3.5 text-cyan-800 dark:text-cyan-400 shrink-0" strokeWidth={2} aria-hidden="true" />
                       )}
                     </React.Fragment>
                   ))}
@@ -458,7 +458,7 @@ export const EngineeringIntelligenceCaseStudy: React.FC<EngineeringIntelligenceC
             onClick={onBack}
             className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-zinc-800 hover:text-black dark:text-zinc-400 dark:hover:text-white transition-colors cursor-pointer group"
           >
-            <span className="transition-transform group-hover:-translate-x-1">←</span>
+            <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1 shrink-0" strokeWidth={2} aria-hidden="true" />
             <span>Return to Selected Work</span>
           </button>
 
@@ -469,7 +469,7 @@ export const EngineeringIntelligenceCaseStudy: React.FC<EngineeringIntelligenceC
               className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-cyan-800 hover:text-cyan-950 dark:text-cyan-400 dark:hover:text-cyan-300 font-semibold transition-colors cursor-pointer group"
             >
               <span>Next Case Study</span>
-              <span className="transition-transform group-hover:translate-x-1">→</span>
+              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1 shrink-0" strokeWidth={2} aria-hidden="true" />
             </button>
           )}
         </div>
