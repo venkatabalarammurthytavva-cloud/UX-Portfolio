@@ -93,7 +93,7 @@ export const AboutSection: React.FC = () => {
               </span>
 
               <a
-                href="/assets/aistudio/Tavva_Balaram_Resume_bfae9812.pdf"
+                href="/assets/aistudio/Balaram_Tavva_Resume_69812d9c.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-zinc-950 hover:bg-black text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-black font-semibold text-xs rounded-full transition-all shadow-md active:scale-95 ml-auto sm:ml-0"
